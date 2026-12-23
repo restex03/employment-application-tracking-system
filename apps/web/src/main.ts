@@ -12,7 +12,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 
 const app = await NestFactory.create<NestFastifyApplication>(ApplicationModule, new FastifyAdapter({ logger: false }));
 app.setGlobalPrefix("api/v1", {
-    exclude: [{ path: "health", method: RequestMethod.ALL }],
+    exclude: [{ path: "/health/*", method: RequestMethod.GET }],
 });
 app.useGlobalPipes(new StandardSchemaValidationPipe());
 
@@ -26,6 +26,7 @@ app.enableShutdownHooks();
 await app.listen(port, "0.0.0.0");
 
 console.log(`API server started at http://localhost:${port}`);
-console.log(`Health check: http://localhost:${port}/health`);
+console.log(`Health check (live): http://localhost:${port}/health/live`);
+console.log(`Health check (ready): http://localhost:${port}/health/ready`);
 console.log(`API base URL: http://localhost:${port}/api/v1`);
 console.log(app.getHttpAdapter().getInstance().printRoutes({ commonPrefix: false }));
