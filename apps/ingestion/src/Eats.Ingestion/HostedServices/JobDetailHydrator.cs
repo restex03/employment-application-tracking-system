@@ -150,11 +150,11 @@ public sealed class JobDetailHydrator(
 
                 stopwatch.Stop();
                 logger.LogInformation(
-                    "Completed job-post detail hydration batch: {SucceededCount} succeeded, {ExcludedCount} excluded, {FailedCount} failed in {DurationMs}ms",
+                    "Completed job-post detail hydration batch in {DurationMs}ms: [{SucceededCount} succeeded | {FailedCount} failed | {ExcludedCount} excluded]",
+                    stopwatch.ElapsedMilliseconds,
                     batch.Count - failedCount - excludedCount,
-                    excludedCount,
                     failedCount,
-                    stopwatch.ElapsedMilliseconds);
+                    excludedCount);
 
                 // Cooldown period in case the entire batch fails
                 if (failedCount == batch.Count)
