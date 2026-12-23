@@ -2,8 +2,8 @@ import { Controller, Get, Inject } from "@nestjs/common";
 import { SqliteDatabaseProvider } from "../../Infrastructure/Persistence/SqliteDatabaseProvider";
 
 enum HealthStatus {
-    HEALTHY = "HEALTHY",
-    UNHEALTHY = "UNHEALTHY"
+    HEALTHY = "Health",
+    UNHEALTHY = "Unhealthy"
 }
 
 type HealthResponse = {
