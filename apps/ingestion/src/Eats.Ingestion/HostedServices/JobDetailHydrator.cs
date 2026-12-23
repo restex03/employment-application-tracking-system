@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Net;
 using Microsoft.FeatureManagement;
 using Eats.Ingestion.Application.JobPostDiscovery;
 using Eats.Ingestion.Infrastructure.Persistence.JobPosts;
@@ -6,6 +7,7 @@ using Eats.Ingestion.Infrastructure.Persistence.JobSources;
 using Eats.Ingestion.Application.FeatureFlags;
 using Eats.Ingestion.Domain.JobSources;
 using Eats.Ingestion.Application.JobPostSync;
+using Eats.Ingestion.Domain.JobPosts;
 
 namespace Eats.Ingestion.HostedServices;
 public sealed class JobDetailHydrator(
@@ -79,6 +81,7 @@ public sealed class JobDetailHydrator(
                     batch.Count);
 
                 var failedCount = 0;
+                var excludedCount = 0;
 
                 foreach (var jobPost in batch)
                 {
@@ -103,12 +106,12 @@ public sealed class JobDetailHydrator(
                             jobPost.HydrateDetail(detail);
                             jobPost.UpdateLocations(detail.Locations);
                             jobPost.Publish();
-                        } 
+                        }
                         else
                         {
                             jobPost.Exclude();
+                            excludedCount++;
                         }
-                            
 
                         await repository.PersistHydrationAsync(
                             jobPost, stoppingToken);
@@ -117,6 +120,19 @@ public sealed class JobDetailHydrator(
                         when (stoppingToken.IsCancellationRequested)
                     {
                         throw;
+                    }
+                    catch (HttpRequestException ex)
+                        when (ex.StatusCode == HttpStatusCode.Forbidden)
+                    {
+                        // 403 from Workday means the job is no longer available (filled, expired, or removed).
+                        // Mark as excluded so it won't be retried.
+                        jobPost.Exclude();
+                        excludedCount++;
+                        await repository.PersistHydrationAsync(jobPost, stoppingToken);
+
+                        logger.LogInformation(
+                            "Job post {JobPostId} is no longer available at source (HTTP 403); excluded from hydration",
+                            jobPost.Id);
                     }
                     catch (Exception ex)
                     {
@@ -134,8 +150,9 @@ public sealed class JobDetailHydrator(
 
                 stopwatch.Stop();
                 logger.LogInformation(
-                    "Completed job-post detail hydration batch: {SucceededCount} succeeded, {FailedCount} failed in {DurationMs}ms",
-                    batch.Count - failedCount,
+                    "Completed job-post detail hydration batch: {SucceededCount} succeeded, {ExcludedCount} excluded, {FailedCount} failed in {DurationMs}ms",
+                    batch.Count - failedCount - excludedCount,
+                    excludedCount,
                     failedCount,
                     stopwatch.ElapsedMilliseconds);
 
