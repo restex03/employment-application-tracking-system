@@ -105,8 +105,8 @@ import { QueueJobsController } from "../Controllers/QueueJobsController";
                 TOKENS.jobAssessmentRepository,
                 TOKENS.logger,
             ],
-            useFactory: (profileRepository, pipeline, postGateway, assessmentRepository, logger) =>
-                new JobAssessmentService(profileRepository, pipeline, postGateway, assessmentRepository, logger),
+            useFactory: (profileRepository, pipeline, jobPostRepository, assessmentRepository, logger) =>
+                new JobAssessmentService(profileRepository, pipeline, jobPostRepository, assessmentRepository, logger),
         },
         {
             provide: TOKENS.jobAssessmentQueueService,
