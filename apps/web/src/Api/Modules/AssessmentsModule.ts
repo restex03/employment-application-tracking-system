@@ -101,7 +101,7 @@ import { QueueJobsController } from "../Controllers/QueueJobsController";
             inject: [
                 TOKENS.candidateProfileRepository,
                 PipelineRunner<IJobAssessmentContext>,
-                TOKENS.jobPostGateway,
+                TOKENS.jobPostRepository,
                 TOKENS.jobAssessmentRepository,
                 TOKENS.logger,
             ],

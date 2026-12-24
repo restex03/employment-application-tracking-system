@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { IJobPost } from "../../../Domain/JobPosts/IJobPost";
-import { JobPostQueryFilters } from "../../JobPosts/IJobPostGateway";
 import { SqliteDatabaseProvider } from "../SqliteDatabaseProvider";
 import { JobPostRepository } from "./JobPostRepository";
+import { JobPostQueryFilters } from "../../../Application/JobPost/IJobPostService";
 
 describe("JobPostRepository", () => {
     let connection: SqliteDatabaseProvider;

@@ -9,7 +9,6 @@ export const TOKENS = {
     jobPostQueries: Symbol("IJobPostQueries"),
     jobPostRepository: Symbol("IJobPostRepository"),
     jobAssessmentQueue: Symbol("IJobAssessmentQueue"),
-    jobPostGateway: Symbol("IJobPostGateway"),
     jobSourceGateway: Symbol("IJobSourceGateway"),
     ingestionGateway: Symbol("IIngestionServiceGateway"),
     inferenceProvider: Symbol("ILlmInferenceProvider"),

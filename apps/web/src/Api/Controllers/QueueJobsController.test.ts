@@ -7,6 +7,7 @@ import { IIngestionServiceGateway } from "../../Infrastructure/Ingestion/IIngest
 import { ILogger } from "../../Infrastructure/Logging/ILogger";
 import { TOKENS } from "../../DependencyInjection/tokens";
 import { QueueJobsController } from "./QueueJobsController";
+import { IJobPost } from "../../Domain/JobPosts/IJobPost";
 
 const assessmentQueue: IJobAssessmentQueueService = {
     getActiveJobs: vi.fn().mockResolvedValue([]),
@@ -17,6 +18,7 @@ const ingestion: IIngestionServiceGateway = {
     getQueueTaskById: vi.fn(),
     getActiveSyncTasks: vi.fn().mockResolvedValue([]),
     initiateJobPostSyncTask: vi.fn(),
+    listPublishedJobsFromDate: vi.fn(),
 };
 const logger: ILogger = {
     trace: vi.fn(),

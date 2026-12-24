@@ -2,7 +2,6 @@ import { Module } from "@nestjs/common";
 import { JobPostService } from "../../Application/JobPost/JobPostService";
 import { JobPostSyncWorkerService } from "../../Application/JobPost/JobPostSyncWorkerService";
 import { IJobPostSyncWorkerService } from "../../Application/JobPost/IJobPostSyncWorkerService";
-import { IJobPostGateway } from "../../Infrastructure/JobPosts/IJobPostGateway";
 import { ILogger } from "../../Infrastructure/Logging/ILogger";
 import { IJobPostService } from "../../Application/JobPost/IJobPostService";
 import { IJobPostRepository } from "../../Infrastructure/Persistence/JobPost/IJobPostRepository";
@@ -16,7 +15,7 @@ import { JobPostsController } from "../Controllers/JobPostsController";
     providers: [
         {
             provide: TOKENS.jobPostService,
-            inject: [TOKENS.jobPostRepository, TOKENS.jobPostQueries, TOKENS.jobPostGateway, TOKENS.logger],
+            inject: [TOKENS.jobPostRepository, TOKENS.jobPostQueries, TOKENS.ingestionGateway, TOKENS.logger],
             useFactory: (repository, queries, gateway, logger): IJobPostService =>
                 new JobPostService(repository, queries, gateway, logger),
         },
