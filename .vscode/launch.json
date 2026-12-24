@@ -4,7 +4,7 @@
         {
             "type": "node",
             "request": "launch",
-            "name": "Debug Backend",
+            "name": "Debug EATS Web",
             "skipFiles": [
                 "<node_internals>/**"
             ],

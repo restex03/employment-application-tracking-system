@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { IJobPost } from "../../Domain/JobPosts/IJobPost";
-import { IJobPostGateway } from "../../Infrastructure/JobPosts/IJobPostGateway";
 import { ILogger } from "../../Infrastructure/Logging/ILogger";
 import { IJobPostRepository } from "../../Infrastructure/Persistence/JobPost/IJobPostRepository";
 import { IJobPostQueries } from "../../Infrastructure/Persistence/JobPost/IJobPostQueries";
 import { JobPostService } from "./JobPostService";
+import { IIngestionServiceGateway } from "../../Infrastructure/Ingestion/IIngestionServiceGateway";
+import { IJobPostSyncTask, IJobPostSyncTaskRequest } from "../JobPostSync/Queue/IJobPostSyncJob";
 
 describe("JobPostService postedDate responses", () => {
     it.each(["2026-10-29T15:00:00.1234567+03:00", null, undefined])(
@@ -29,10 +30,11 @@ describe("JobPostService postedDate responses", () => {
                 upsert: vi.fn(),
                 upsertMany: vi.fn(),
             };
-            const gateway: IJobPostGateway = {
-                getById: vi.fn(),
-                list: vi.fn(),
-                listFromDate: vi.fn(),
+            const gateway: IIngestionServiceGateway = {
+                listPublishedJobsFromDate: vi.fn(),
+                getQueueTaskById: vi.fn(),
+                getActiveSyncTasks: vi.fn(),
+                initiateJobPostSyncTask: vi.fn()
             };
             const queries: IJobPostQueries = {
                 getJobPostsForClient: vi.fn().mockResolvedValue({ data: [post], totalCount: 42 }),
@@ -79,10 +81,11 @@ describe("JobPostService postedDate responses", () => {
         };
         const jobPosts = [post];
         const fromDate = "2026-10-30T00:00:00.000001Z";
-        const gateway: IJobPostGateway = {
-            getById: vi.fn(),
-            list: vi.fn(),
-            listFromDate: vi.fn().mockResolvedValue({ data: jobPosts, totalCount: 1 }),
+        const gateway: IIngestionServiceGateway = {
+            listPublishedJobsFromDate: vi.fn().mockResolvedValue({ data: jobPosts, totalCount: 1 }),
+            getQueueTaskById: vi.fn(),
+            getActiveSyncTasks: vi.fn(),
+            initiateJobPostSyncTask: vi.fn()
         };
         const logger: ILogger = {
             trace: vi.fn(),
@@ -95,7 +98,7 @@ describe("JobPostService postedDate responses", () => {
 
         await service.importJobPosts(fromDate);
 
-        expect(gateway.listFromDate).toHaveBeenCalledWith(fromDate);
+        expect(gateway.listPublishedJobsFromDate).toHaveBeenCalledWith(fromDate);
         expect(repository.upsertMany).toHaveBeenCalledWith(jobPosts);
     });
 });

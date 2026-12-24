@@ -1,7 +1,8 @@
 import { IJobRequirementMatch } from "../../../Application/JobAssessment/RequirementMatching/IJobRequirementMatch";
 import { IJobMatchScore } from "./IJobMatchScore";
+import { IJobMatchScoreCalculator } from "./IJobMatchScoreCalculator";
 
-export class JobMatchScoreCalculator {
+export class JobMatchScoreCalculator implements IJobMatchScoreCalculator {
     public calculate(matches: IJobRequirementMatch[]): IJobMatchScore {
         if (matches.length === 0) {
             throw new Error("Cannot calculate job match score without requirement matches.");

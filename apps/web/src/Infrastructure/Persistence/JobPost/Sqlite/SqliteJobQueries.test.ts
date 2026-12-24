@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { IJobPost } from "../../../../Domain/JobPosts/IJobPost";
-import { JobPostQueryFilters } from "../../../JobPosts/IJobPostGateway";
 import { ILogger } from "../../../Logging/ILogger";
 import { JobPostRepository } from "../JobPostRepository";
 import { SqliteDatabaseProvider } from "../../SqliteDatabaseProvider";
 import { SqliteJobQueries } from "./SqliteJobQueries";
+import { JobPostQueryFilters } from "../../../../Application/JobPost/IJobPostService";
 
 describe("SqliteJobQueries", () => {
     let connection: SqliteDatabaseProvider;

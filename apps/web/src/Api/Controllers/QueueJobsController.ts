@@ -1,11 +1,11 @@
-import { Controller, Get, Inject, NotFoundException, Param } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Inject, NotFoundException, Param, Post } from "@nestjs/common";
 import { z } from "zod";
 import { NotFoundError } from "../../Application/Common/Errors/NotFoundError";
 import { IJobAssessmentQueueService } from "../../Application/JobAssessment/PipelineQueue/IJobAssessmentQueueService";
 import { IIngestionServiceGateway } from "../../Infrastructure/Ingestion/IIngestionServiceGateway";
 import { ILogger } from "../../Infrastructure/Logging/ILogger";
 import { TOKENS } from "../../DependencyInjection/tokens";
-import { assessmentJobParamsSchema } from "../Schemas/ApiRouteSchemas";
+import { assessmentJobParamsSchema, jobAssessmentEnqueueBodySchema } from "../Schemas/ApiRouteSchemas";
 import { throwInternalError } from "./controller-errors";
 
 @Controller("queue-jobs")
@@ -15,6 +15,21 @@ export class QueueJobsController {
         @Inject(TOKENS.ingestionGateway) private readonly ingestion: IIngestionServiceGateway,
         @Inject(TOKENS.logger) private readonly logger: ILogger
     ) {}
+
+    @Post("assessments")
+    @HttpCode(HttpStatus.ACCEPTED)
+    async enqueueAssessment(
+        @Body({ schema: jobAssessmentEnqueueBodySchema }) body: z.infer<typeof jobAssessmentEnqueueBodySchema>
+    ) {
+        const context = "[POST] /api/v1/queue-jobs/assessments";
+        this.logger.info(context);
+        try {
+            const jobId = await this.assessmentQueue.enqueue(body);
+            return { jobId };
+        } catch (error) {
+            return throwInternalError(this.logger, context, "Failed to enqueue job assessment", error);
+        }
+    }
 
     @Get("assessments")
     async getActiveAssessments() {

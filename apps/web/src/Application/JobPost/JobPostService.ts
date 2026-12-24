@@ -3,18 +3,18 @@ import { ILogger } from "../../Infrastructure/Logging/ILogger";
 import { IJobPostResponse } from "./IJobPostResponse";
 import { IJobPostRepository } from "../../Infrastructure/Persistence/JobPost/IJobPostRepository";
 import { IJobPostQueries } from "../../Infrastructure/Persistence/JobPost/IJobPostQueries";
-import { IJobPostGateway } from "../../Infrastructure/JobPosts/IJobPostGateway";
+import { IIngestionServiceGateway } from "../../Infrastructure/Ingestion/IIngestionServiceGateway";
 
 export class JobPostService implements IJobPostService {
     constructor(
         private readonly jobPostRepository: IJobPostRepository,
         private readonly jobPostQueries: IJobPostQueries,
-        private readonly jobPostGateway: IJobPostGateway,
+        private readonly ingestionGateway: IIngestionServiceGateway,
         private readonly logger: ILogger
     ) {}
 
     public async importJobPosts(fromDate: string): Promise<void> {
-        const { data } = await this.jobPostGateway.listFromDate(fromDate);
+        const { data } = await this.ingestionGateway.listPublishedJobsFromDate(fromDate);
         await this.jobPostRepository.upsertMany(data);
         this.logger.info(`Imported ${data.length} job posts from ${fromDate}.`);
     }

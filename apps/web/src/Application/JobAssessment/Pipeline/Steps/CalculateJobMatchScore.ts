@@ -1,10 +1,10 @@
-import { JobMatchScoreCalculator } from "../../../../Domain/JobAssessment/Scoring/JobMatchScoreCalculator";
+import { IJobMatchScoreCalculator } from "../../../../Domain/JobAssessment/Scoring/IJobMatchScoreCalculator";
 import { IPipelineStep } from "../../../Pipelines/IPipelineStep";
 import { IPipelineStepResult, PipelineStepStatus } from "../../../Pipelines/IPipelineStepResult";
 import { IJobAssessmentContext } from "../IJobAssessmentContext";
 
 export class CalculateJobMatchScore implements IPipelineStep<IJobAssessmentContext> {
-    constructor(private readonly calculator: JobMatchScoreCalculator) {}
+    constructor(private readonly calculator: IJobMatchScoreCalculator) {}
 
     public async execute(context: IJobAssessmentContext): Promise<IPipelineStepResult> {
         if (context.screenResult?.disposition === "reject") {

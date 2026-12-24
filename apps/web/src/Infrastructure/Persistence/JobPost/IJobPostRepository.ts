@@ -1,5 +1,5 @@
+import { JobPostQueryFilters } from "../../../Application/JobPost/IJobPostService";
 import { IJobPost } from "../../../Domain/JobPosts/IJobPost";
-import { JobPostQueryFilters } from "../../JobPosts/IJobPostGateway";
 
 export interface IJobPostRepository {
     getById(id: string): Promise<IJobPost | undefined>;

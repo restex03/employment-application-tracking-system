@@ -135,6 +135,11 @@ export const jobAssessmentParamsSchema = z.object({
     candidateProfileId: nonEmptyString,
 });
 
+export const jobAssessmentEnqueueBodySchema = z.object({
+    jobPostId: nonEmptyString,
+    candidateProfileId: nonEmptyString,
+});
+
 export const jobAssessmentReviewBodySchema = z.object({
     reviewStatus: z.enum(["unreviewed", "accepted", "flagged"]),
 });

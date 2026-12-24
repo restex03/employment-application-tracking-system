@@ -17,14 +17,7 @@ public static class InitializeDatabase
     
     public static async Task SeedDefaultWorkdaySourcesIfEmpty(this WebApplication app)
     {
-        await using var scope = app.Services.CreateAsyncScope();
-        var sourceRepository = scope.ServiceProvider.GetRequiredService<IJobSourceRepository>();
-        var sources = await sourceRepository.GetAllAsync(app.Lifetime.ApplicationStopping);
-        if (sources.Any())
-        {
-            return;
-        }
-
+        // Ready JSON file path
         var configuredPath = app.Configuration["WORKDAY_SOURCES"]
             ?? app.Configuration["Workday:SourcesPath"]
             ?? throw new InvalidOperationException(
@@ -53,7 +46,25 @@ public static class InitializeDatabase
             return new JobSource(Guid.NewGuid(), source.CompanyName, source.BaseUrl, browserBaseUrl);
         }).ToArray();
 
-        await sourceRepository.AddManyAsync(jobSources, app.Lifetime.ApplicationStopping);
-        app.Logger.LogInformation("Seeded {JobSourceCount} Workday sources from {SourcePath}", jobSources.Length, sourcePath);
+        // Read loaded job sources from DB
+        await using var scope = app.Services.CreateAsyncScope();
+        var sourceRepository = scope.ServiceProvider.GetRequiredService<IJobSourceRepository>();
+        var loadedJobSources = await sourceRepository.GetAllAsync(app.Lifetime.ApplicationStopping);
+
+        var loadedKeys = loadedJobSources
+            .Select(x => x.BaseUrl.Trim())
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var jobSourcesToAdd = jobSources
+            .Where(x => !loadedKeys.Contains(x.BaseUrl.Trim()))
+            .ToList();
+
+        // Add missoing job sources
+        if (jobSourcesToAdd.Any())
+        {
+            await sourceRepository.AddManyAsync(jobSourcesToAdd, app.Lifetime.ApplicationStopping);
+            app.Logger.LogInformation("Seeded {JobSourceCount} Workday sources from {SourcePath}", jobSourcesToAdd.Count, sourcePath);    
+        }
+        
     }
 }
