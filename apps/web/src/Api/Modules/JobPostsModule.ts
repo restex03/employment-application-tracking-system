@@ -4,6 +4,8 @@ import { JobPostSyncWorkerService } from "../../Application/JobPost/JobPostSyncW
 import { IJobPostSyncWorkerService } from "../../Application/JobPost/IJobPostSyncWorkerService";
 import { ILogger } from "../../Infrastructure/Logging/ILogger";
 import { IJobPostService } from "../../Application/JobPost/IJobPostService";
+import { IIngestionServiceGateway } from "../../Infrastructure/Ingestion/IIngestionServiceGateway";
+import { IJobPostQueries } from "../../Infrastructure/Persistence/JobPost/IJobPostQueries";
 import { IJobPostRepository } from "../../Infrastructure/Persistence/JobPost/IJobPostRepository";
 import { InfrastructureModule } from "../../Infrastructure/InfrastructureModule";
 import { TOKENS } from "../../DependencyInjection/tokens";
@@ -16,8 +18,12 @@ import { JobPostsController } from "../Controllers/JobPostsController";
         {
             provide: TOKENS.jobPostService,
             inject: [TOKENS.jobPostRepository, TOKENS.jobPostQueries, TOKENS.ingestionGateway, TOKENS.logger],
-            useFactory: (repository, queries, gateway, logger): IJobPostService =>
-                new JobPostService(repository, queries, gateway, logger),
+            useFactory: (
+                repository: IJobPostRepository,
+                queries: IJobPostQueries,
+                gateway: IIngestionServiceGateway,
+                logger: ILogger
+            ): IJobPostService => new JobPostService(repository, queries, gateway, logger),
         },
         {
             provide: TOKENS.jobPostSyncWorkerService,
