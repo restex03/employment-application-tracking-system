@@ -26,4 +26,6 @@ public sealed class JobSource
     public string CompanyName { get; private set; } = string.Empty;
     public string BaseUrl { get; private set; } = string.Empty;
     public string BrowserBaseUrl { get; private set; } = string.Empty;
+
+    public DateTime AddedDate { get; private set; } = DateTime.UtcNow;
 }
