@@ -40,7 +40,7 @@ function JobPostModal({ isOpen, onClose, jobPost, jobStatus, onRunAssessment }: 
             setError(null);
 
             try {
-                const url = `/api/v1/job-post-assessments/${jobPost.id}/${CANDIDATE_PROFILE_ID}`;
+                const url = `/api/v1/assessments/${jobPost.id}/${CANDIDATE_PROFILE_ID}`;
                 const response = await fetch(url, { signal: controller.signal });
 
                 if (response.status === 404) {
@@ -105,7 +105,7 @@ function JobPostModal({ isOpen, onClose, jobPost, jobStatus, onRunAssessment }: 
         setSavingReviewStatus(true);
         try {
             const response = await fetch(
-                `/api/v1/job-post-assessments/${jobPost.id}/${CANDIDATE_PROFILE_ID}/review-status`,
+                `/api/v1/assessments/${jobPost.id}/${CANDIDATE_PROFILE_ID}/review-status`,
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },

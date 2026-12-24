@@ -119,8 +119,10 @@ export function useJobAssessmentPolling({
     const enqueue = useCallback(
         async (jobPostId: string) => {
             try {
-                const response = await fetch(`/api/v1/job-post-assessments/${jobPostId}/${candidateProfileId}`, {
+                const response = await fetch("/api/v1/queue-jobs/assessments", {
                     method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ jobPostId, candidateProfileId }),
                 });
                 
                 if (!response.ok && response.status !== 202) {
