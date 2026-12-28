@@ -1,5 +1,8 @@
 import { Module } from "@nestjs/common";
 import { JobApplicationService } from "../../Application/JobApplications/JobApplicationService";
+import { ILogger } from "../../Infrastructure/Logging/ILogger";
+import { IFileSystemRepository } from "../../Infrastructure/Persistence/FileSystem/IFileSystemRepository";
+import { IJobApplicationRepository } from "../../Infrastructure/Persistence/JobApplications/IJobApplicationRepository";
 import { InfrastructureModule } from "../../Infrastructure/InfrastructureModule";
 import { TOKENS } from "../../DependencyInjection/tokens";
 import { AttachmentsController } from "../Controllers/AttachmentsController";
@@ -12,7 +15,8 @@ import { JobApplicationsController } from "../Controllers/JobApplicationsControl
         {
             provide: TOKENS.jobApplicationService,
             inject: [TOKENS.jobApplicationRepository, TOKENS.fileSystemRepository, TOKENS.logger],
-            useFactory: (repository, fileSystem, logger) => new JobApplicationService(repository, fileSystem, logger),
+            useFactory: (repository: IJobApplicationRepository, fileSystem: IFileSystemRepository, logger: ILogger) =>
+                new JobApplicationService(repository, fileSystem, logger),
         },
     ],
     exports: [TOKENS.jobApplicationService],

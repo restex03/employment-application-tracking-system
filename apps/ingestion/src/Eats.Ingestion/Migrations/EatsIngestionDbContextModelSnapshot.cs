@@ -162,6 +162,9 @@ namespace Eats.Ingestion.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime>("AddedDate")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("BaseUrl")
                         .IsRequired()
                         .HasColumnType("text");
