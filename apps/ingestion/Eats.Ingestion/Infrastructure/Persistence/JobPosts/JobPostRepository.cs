@@ -52,15 +52,6 @@ public sealed class JobPostRepository(EatsIngestionDbContext dbContext) : IJobPo
         }
     }
 
-    public async Task<JobPost> GetByIdOrThrowAsync(Guid id, CancellationToken cancellationToken = default)
-    {
-        var jobPost = await dbContext.JobPosts
-            .Include(post => post.Detail)
-            .FirstOrDefaultAsync(post => post.Id == id, cancellationToken);
-
-        return jobPost ?? throw new KeyNotFoundException($"Job post '{id}' was not found.");
-    }
-
     private async Task UpsertBatchAsync(
         IReadOnlyCollection<JobPost> jobPosts,
         CancellationToken cancellationToken)
@@ -219,73 +210,6 @@ public sealed class JobPostRepository(EatsIngestionDbContext dbContext) : IJobPo
     {
         return values is null ? DBNull.Value : JsonSerializer.Serialize(values, JsonOptions);
     }
-
-    public async Task<IReadOnlyList<JobPost>> ListAsync(JobPostQuery query, CancellationToken ct)
-    {
-        var queryable = await FilterAsync(query, ct);
-        return await JobPostQuerySorting.Apply(queryable, dbContext.JobSources, query)
-            .ThenBy(jobPost => jobPost.Id)
-            .Skip((query.PageNumber - 1) * query.PageCount)
-            .Take(query.PageCount)
-            .ToListAsync(ct);
-    }
-
-    public async Task<int> CountAsync(JobPostQuery query, CancellationToken ct = default)
-    {
-        return await (await FilterAsync(query, ct)).CountAsync(ct);
-    }
-
-    private async Task<IQueryable<JobPost>> FilterAsync(JobPostQuery query, CancellationToken ct)
-    {
-        var queryable = dbContext.JobPosts.AsNoTracking();
-
-        if (!string.IsNullOrWhiteSpace(query.CompanyName))
-        {
-            var companyNamePattern = $"%{EscapeLikePattern(query.CompanyName)}%";
-            var sourceIds = await dbContext.JobSources
-                .Where(source => EF.Functions.ILike(source.CompanyName, companyNamePattern, "\\"))
-                .Select(source => source.Id)
-                .ToListAsync(ct);
-            queryable = queryable.Where(jobPost => sourceIds.Contains(jobPost.SourceId));
-        }
-
-        if (!string.IsNullOrWhiteSpace(query.Title))
-        {
-            var titlePattern = $"%{EscapeLikePattern(query.Title)}%";
-            queryable = queryable.Where(jobPost => EF.Functions.ILike(jobPost.Title, titlePattern, "\\"));
-        }
-
-        if (!string.IsNullOrWhiteSpace(query.RequisitionId))
-        {
-            var requisitionIdPattern = $"%{EscapeLikePattern(query.RequisitionId)}%";
-            queryable = queryable.Where(jobPost =>
-                jobPost.RequisitionId != null &&
-                EF.Functions.ILike(jobPost.RequisitionId, requisitionIdPattern, "\\"));
-        }
-
-        if (!string.IsNullOrWhiteSpace(query.Location))
-        {
-            var locationPattern = $"%{EscapeLikePattern(query.Location)}%";
-            queryable = queryable.Where(jobPost =>
-                jobPost.Locations.Any(location => EF.Functions.ILike(location, locationPattern, "\\")));
-        }
-
-        if (query.PostedDate.HasValue)
-        {
-            queryable = queryable.Where(jobPost => jobPost.PostedDate >= query.PostedDate.Value);
-        }
-
-        return queryable.Where(x => !x.ExcludeFromPublication);
-    }
-
-    private static string EscapeLikePattern(string value)
-    {
-        return value
-            .Replace("\\", "\\\\")
-            .Replace("%", "\\%")
-            .Replace("_", "\\_");
-    }
-
 
     public async Task<IReadOnlyList<JobPost>> GetNextRandomDryBatchAsync(int count, CancellationToken cancellationToken = default)
     {
