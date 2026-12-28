@@ -1,11 +1,12 @@
 import { and, asc, count, desc, eq, getTableColumns, sql } from "drizzle-orm";
 import type { SQLiteTable, SQLiteUpdateSetSource } from "drizzle-orm/sqlite-core";
 import { IJobPost } from "../../../Domain/JobPosts/IJobPost";
-import { JobPostQueryFilters } from "../../JobPosts/IJobPostGateway";
 import { IJobPostRepository } from "./IJobPostRepository";
 import type { AppDatabase } from "../SqliteDatabaseProvider";
 import { createJobPostFilters, createJobPostOrderBy } from "./Drizzle/jobPostQueryExpressions";
 import { jobPosts } from "../Drizzle/schema";
+import { JobPostQueryFilters } from "../../../Application/JobPost/IJobPostService";
+
 
 function createUpsertSet<TTable extends SQLiteTable>(table: TTable): SQLiteUpdateSetSource<TTable> {
     const set = Object.fromEntries(

@@ -6,6 +6,7 @@ import {
     attachmentHeadersSchema,
     candidateProfileBodySchema,
     jobApplicationStatusBodySchema,
+    jobAssessmentEnqueueBodySchema,
     jobAssessmentParamsSchema,
     jobAssessmentReviewBodySchema,
     jobPostSyncBodySchema,
@@ -61,6 +62,19 @@ describe("API route schemas", () => {
         expect(jobApplicationStatusBodySchema.safeParse({ status: "invalid" }).success).toBe(false);
         expect(jobAssessmentReviewBodySchema.safeParse({ reviewStatus: "accepted" }).success).toBe(true);
         expect(jobAssessmentReviewBodySchema.safeParse({ reviewStatus: "unknown" }).success).toBe(false);
+    });
+
+    it("validates the assessment enqueue body", () => {
+        expect(
+            jobAssessmentEnqueueBodySchema.safeParse({
+                jobPostId: "job-1",
+                candidateProfileId: "profile-1",
+            }).success
+        ).toBe(true);
+        expect(
+            jobAssessmentEnqueueBodySchema.safeParse({ jobPostId: "", candidateProfileId: "profile-1" }).success
+        ).toBe(false);
+        expect(jobAssessmentEnqueueBodySchema.safeParse({ jobPostId: "job-1" }).success).toBe(false);
     });
 
     it("validates assessment, queue, and attachment path parameters", () => {

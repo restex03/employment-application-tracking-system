@@ -18,7 +18,6 @@ import { IJobPostRepository } from "./Persistence/JobPost/IJobPostRepository";
 import { JobPostRepository } from "./Persistence/JobPost/JobPostRepository";
 import { SqliteJobAssessmentQueueRepository } from "./Persistence/Queues/JobAssessmentQueue/Sqlite/SqliteJobAssessmentQueueRepository";
 import { IJobAssessmentQueue } from "./Persistence/Queues/JobAssessmentQueue/IJobAssessmentQueue";
-import { JobPostGateway, IJobPostGateway } from "./JobPosts/IJobPostGateway";
 import { IngestionServiceGateway, IIngestionServiceGateway } from "./Ingestion/IIngestionServiceGateway";
 import { IJobSourceGateway, JobSourceGateway } from "./JobSourcing/IJobSourceGateway";
 import { TOKENS } from "../DependencyInjection/tokens";
@@ -90,11 +89,6 @@ function getRequiredEnvironmentVariable(name: string): string {
                 new SqliteJobAssessmentQueueRepository(database.client, logger),
         },
         {
-            provide: TOKENS.jobPostGateway,
-            inject: [TOKENS.ingestionBaseUrl, TOKENS.logger],
-            useFactory: (baseUrl: string, logger: ILogger): IJobPostGateway => new JobPostGateway(baseUrl, logger),
-        },
-        {
             provide: TOKENS.ingestionGateway,
             inject: [TOKENS.ingestionBaseUrl, TOKENS.logger],
             useFactory: (baseUrl: string, logger: ILogger): IIngestionServiceGateway =>
@@ -115,7 +109,6 @@ function getRequiredEnvironmentVariable(name: string): string {
         TOKENS.jobPostQueries,
         TOKENS.jobPostRepository,
         TOKENS.jobAssessmentQueue,
-        TOKENS.jobPostGateway,
         TOKENS.ingestionGateway,
         TOKENS.jobSourceGateway,
         SqliteDatabaseProvider,

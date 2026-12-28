@@ -6,17 +6,17 @@ import { IJobPost } from "../../Domain/JobPosts/IJobPost";
 import { ILogger } from "../../Infrastructure/Logging/ILogger";
 import { IJobAssessmentRepository } from "../../Infrastructure/Persistence/JobAssessments/IJobAssessmentRepository";
 import { IJobCandidateProfileRepository } from "../../Infrastructure/Persistence/JobCandidateProfiles/IJobCandidateProfileRepository";
-import { IJobPostGateway } from "../../Infrastructure/JobPosts/IJobPostGateway";
 import { PipelineStepStatus } from "../Pipelines/IPipelineStepResult";
 import { PipelineRunner } from "../Pipelines/PipelineRunner";
 import { JobAssessmentService } from "./JobAssessmentService";
 import { IJobAssessmentContext } from "./Pipeline/IJobAssessmentContext";
 import { IJobRequirementMatch } from "./RequirementMatching/IJobRequirementMatch";
+import { IJobPostRepository } from "../../Infrastructure/Persistence/JobPost/IJobPostRepository";
 
 describe("JobAssessmentService", () => {
     let candidateProfileRepo: IJobCandidateProfileRepository;
     let pipeline: PipelineRunner<IJobAssessmentContext>;
-    let jobPostGateway: IJobPostGateway;
+    let jobPostRepository: IJobPostRepository;
     let jobAssessmentRepo: IJobAssessmentRepository;
     let logger: ILogger;
     let service: JobAssessmentService;
@@ -45,10 +45,12 @@ describe("JobAssessmentService", () => {
             getCandidateProfileByIdOrThrow: vi.fn().mockResolvedValue(candidateProfile),
         } as unknown as IJobCandidateProfileRepository;
 
-        jobPostGateway = {
+        jobPostRepository = {
             getById: vi.fn().mockResolvedValue(jobPost),
+            getLatestJob: vi.fn(),
             list: vi.fn(),
-            listFromDate: vi.fn(),
+            upsert: vi.fn(),
+            upsertMany: vi.fn()
         };
 
         jobAssessmentRepo = {
@@ -74,7 +76,7 @@ describe("JobAssessmentService", () => {
         service = new JobAssessmentService(
             candidateProfileRepo,
             pipeline,
-            jobPostGateway,
+            jobPostRepository,
             jobAssessmentRepo,
             logger
         );
@@ -130,13 +132,13 @@ describe("JobAssessmentService", () => {
     describe("runAssessment", () => {
 
         it("throws before running the pipeline when the job post is not found", async () => {
-            vi.mocked(jobPostGateway.getById).mockResolvedValue(undefined);
+            vi.mocked(jobPostRepository.getById).mockResolvedValue(undefined);
 
             await expect(service.runAssessment(candidateProfile.id, jobPost.id)).rejects.toThrow(
                 `Job post with ID ${jobPost.id} not found.`
             );
 
-            expect(jobPostGateway.getById).toHaveBeenCalledWith(jobPost.id);
+            expect(jobPostRepository.getById).toHaveBeenCalledWith(jobPost.id);
             expect(candidateProfileRepo.getCandidateProfileByIdOrThrow).not.toHaveBeenCalled();
             expect(pipeline.run).not.toHaveBeenCalled();
             expect(jobAssessmentRepo.storeAssessment).not.toHaveBeenCalled();
@@ -151,7 +153,7 @@ describe("JobAssessmentService", () => {
 
             const result = await service.runAssessment(candidateProfile.id, jobPost.id);
 
-            expect(jobPostGateway.getById).toHaveBeenCalledWith(jobPost.id);
+            expect(jobPostRepository.getById).toHaveBeenCalledWith(jobPost.id);
             expect(result.status).toBe("incomplete");
             expect(jobAssessmentRepo.storeAssessment).toHaveBeenCalledWith(
                 expect.objectContaining({ status: "incomplete" })

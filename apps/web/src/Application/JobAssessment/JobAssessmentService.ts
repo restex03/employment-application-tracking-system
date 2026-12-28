@@ -11,14 +11,14 @@ import { IJobAssessmentService } from "./IJobAssessmentService";
 import { JobAssessmentContext, IJobAssessmentContext } from "./Pipeline/IJobAssessmentContext";
 import { randomUUID } from "crypto";
 import { JobScreenDisposition } from "./Screening/IJobScreenResult";
-import { IJobPostGateway } from "../../Infrastructure/JobPosts/IJobPostGateway";
 import { IJobPost } from "../../Domain/JobPosts/IJobPost";
+import { IJobPostRepository } from "../../Infrastructure/Persistence/JobPost/IJobPostRepository";
 
 export class JobAssessmentService implements IJobAssessmentService {
     constructor(
         private readonly candidateProfileRepo: IJobCandidateProfileRepository,
         private readonly pipeline: PipelineRunner<IJobAssessmentContext>,
-        private readonly jobPostGateway: IJobPostGateway,
+        private readonly jobPostRepository: IJobPostRepository,
         private readonly jobAssessmentRepo: IJobAssessmentRepository,
         private readonly logger: ILogger
     ) {}
@@ -132,7 +132,7 @@ export class JobAssessmentService implements IJobAssessmentService {
         return "unknown";
     }
     private async getJobPostOrThrow(jobPostId: string): Promise<IJobPost> {
-        const jobPost = await this.jobPostGateway.getById(jobPostId);
+        const jobPost = await this.jobPostRepository.getById(jobPostId);
         if (!jobPost) {
             throw new Error(`Job post with ID ${jobPostId} not found.`);
         }
