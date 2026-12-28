@@ -25,7 +25,7 @@
             "program": "dotnet",
             "args": [
                 "test",
-                "${workspaceFolder}/apps/ingestion/tests/Eats.Ingestion.Tests/Eats.Ingestion.Tests.csproj",
+                "${workspaceFolder}/apps/ingestion/Eats.Ingestion.Tests/Eats.Ingestion.Tests.csproj",
                 "--nologo"
             ],
             "cwd": "${workspaceFolder}/apps/ingestion",
@@ -40,7 +40,7 @@
             "args": [
                 "run",
                 "--project",
-                "${workspaceFolder}/apps/ingestion/src/Eats.Ingestion/Eats.Ingestion.csproj",
+                "${workspaceFolder}/apps/ingestion/Eats.Ingestion/Eats.Ingestion.csproj",
                 "--launch-profile",
                 "http"
             ],

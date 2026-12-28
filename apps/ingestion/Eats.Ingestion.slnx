@@ -1,9 +1,9 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/Eats.Ingestion.Consolidation/Eats.Ingestion.Consolidation.csproj" />
-    <Project Path="src/Eats.Ingestion.Host/Eats.Ingestion.Host.csproj" />
-    <Project Path="src/Eats.Ingestion.Workday/Eats.Ingestion.Workday.csproj" />
+    <Project Path="Eats.Ingestion.Consolidation/Eats.Ingestion.Consolidation.csproj" />
+    <Project Path="Eats.Ingestion.Host/Eats.Ingestion.Host.csproj" />
+    <Project Path="Eats.Ingestion.Workday/Eats.Ingestion.Workday.csproj" />
   </Folder>
-  <Project Path="src/Eats.Ingestion/Eats.Ingestion.csproj" />
-  <Project Path="tests/Eats.Ingestion.Tests/Eats.Ingestion.Tests.csproj" />
+  <Project Path="Eats.Ingestion/Eats.Ingestion.csproj" />
+  <Project Path="Eats.Ingestion.Tests/Eats.Ingestion.Tests.csproj" />
 </Solution>
