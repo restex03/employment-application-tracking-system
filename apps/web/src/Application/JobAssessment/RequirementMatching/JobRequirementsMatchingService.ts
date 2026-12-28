@@ -29,10 +29,7 @@ export class JobRequirementsMatchingService implements IJobRequirementsMatchingS
         ]);
     }
 
-    public async match(
-        requirements: IJobRequirement[],
-        profile: ICandidateProfile
-    ): Promise<IJobRequirementMatch[]> {
+    public async match(requirements: IJobRequirement[], profile: ICandidateProfile): Promise<IJobRequirementMatch[]> {
         this.logger.info(`[JobRequirementsMatchingService.match] Matching ${requirements.length} requirements`);
 
         const matches: IJobRequirementMatch[] = [];
@@ -47,10 +44,7 @@ export class JobRequirementsMatchingService implements IJobRequirementsMatchingS
         return matches;
     }
 
-    public async matchSingle(
-        requirement: IJobRequirement,
-        profile: ICandidateProfile
-    ): Promise<IJobRequirementMatch> {
+    public async matchSingle(requirement: IJobRequirement, profile: ICandidateProfile): Promise<IJobRequirementMatch> {
         this.logger.info(`[JobRequirementsMatchingService.matchSingle] Matching: ${requirement.formattedName()}`);
 
         const context: IJobRequirementMatchingContext = {

@@ -1,4 +1,3 @@
-
 export interface IJobPostSyncTaskRequest {
     sourceIds: string[];
     searchText?: string;

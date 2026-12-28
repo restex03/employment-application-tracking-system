@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 interface SyncResult {
     success: boolean;
@@ -24,10 +24,10 @@ export function useSyncJobPosts() {
                 body.searchText = searchText.trim();
             }
 
-            const response = await fetch('/api/v1/job-post-syncs', {
-                method: 'POST',
+            const response = await fetch("/api/v1/job-post-syncs", {
+                method: "POST",
                 headers: {
-                    'Content-Type': 'application/json',
+                    "Content-Type": "application/json",
                 },
                 body: JSON.stringify(body),
             });
@@ -40,13 +40,13 @@ export function useSyncJobPosts() {
 
             const result = await response.json();
             setSuccess(true);
-            
+
             return {
                 success: true,
-                message: result.message || 'Job posts synced successfully',
+                message: result.message || "Job posts synced successfully",
             };
         } catch (err) {
-            const message = err instanceof Error ? err.message : 'Failed to sync job posts';
+            const message = err instanceof Error ? err.message : "Failed to sync job posts";
             setError(message);
             setSuccess(false);
             return {

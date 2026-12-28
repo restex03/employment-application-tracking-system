@@ -11,11 +11,7 @@ describe("AssessDirectMatch", () => {
     let directMatchingService: IJobRequirementDirectMatchingService;
     let step: AssessDirectMatch;
 
-    const requirement = new JobRequirement(
-        ["AWS", "GCP", "Azure"],
-        "or",
-        "Experience with AWS, GCP, or Azure."
-    );
+    const requirement = new JobRequirement(["AWS", "GCP", "Azure"], "or", "Experience with AWS, GCP, or Azure.");
 
     const profile = {
         currentTitle: "Software Engineer",

@@ -8,12 +8,12 @@ interface ImportMeta {
     readonly env: ImportMetaEnv;
 }
 
-declare module '*.css' {
+declare module "*.css" {
     const content: { [className: string]: string };
     export default content;
 }
 
-declare module '*.svg' {
+declare module "*.svg" {
     const content: string;
     export default content;
 }

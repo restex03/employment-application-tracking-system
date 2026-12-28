@@ -11,9 +11,6 @@ export interface IIngestionServiceGateway {
     listPublishedJobsFromDate(fromDate: string): Promise<{ data: IJobPost[]; totalCount: number }>;
 }
 
-
-
-
 export interface JobPostQueryFilters {
     companyName: string;
     requisitionId: string;
@@ -23,7 +20,6 @@ export interface JobPostQueryFilters {
     sortBy?: JobPostSortBy;
     sortDirection?: JobPostSortDirection;
 }
-
 
 export interface JobPostDto {
     id: string;
@@ -59,7 +55,6 @@ interface JobPostLocationDto {
     country: string | null;
 }
 
-
 export class IngestionServiceGateway implements IIngestionServiceGateway {
     constructor(
         private readonly ingestionServiceBaseUrl: string,
@@ -68,40 +63,51 @@ export class IngestionServiceGateway implements IIngestionServiceGateway {
 
     public async getQueueTaskById(taskId: string): Promise<IJobPostSyncTask> {
         const path = `/api/ingestion/queueTasks/${taskId}`;
-        return this.requestJson(path, {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json"
+        return this.requestJson(
+            path,
+            {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
             },
-        }, `Failed to fetch ingestion queue task ${taskId}`);
+            `Failed to fetch ingestion queue task ${taskId}`
+        );
     }
 
     public async getActiveSyncTasks(): Promise<IJobPostSyncTask[]> {
         const path = `/api/ingestion/queueTasks?active=true`;
-        return this.requestJson(path, {
-            method: "GET",
-            headers: {
-                "Content-Type": "application/json"
+        return this.requestJson(
+            path,
+            {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
             },
-        }, "Failed to fetch active ingestion queue tasks");
+            "Failed to fetch active ingestion queue tasks"
+        );
     }
 
-    public async initiateJobPostSyncTask(taskRequest: { sourceIds: string[]; searchText: string; }): Promise<string> {
+    public async initiateJobPostSyncTask(taskRequest: { sourceIds: string[]; searchText: string }): Promise<string> {
         const path = `/api/ingestion/queueTasks`;
         const body = {
             ...taskRequest,
-            type: "SyncJobPosts"
-        }
-        const data = await this.requestJson<{ id: string }>(path, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
+            type: "SyncJobPosts",
+        };
+        const data = await this.requestJson<{ id: string }>(
+            path,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(body),
             },
-            body: JSON.stringify(body)
-        }, "Failed to initiate ingestion job-post sync");
+            "Failed to initiate ingestion job-post sync"
+        );
         return data.id;
     }
-
 
     public async listPublishedJobsFromDate(fromDate: string): Promise<{ data: IJobPost[]; totalCount: number }> {
         const pageCount = 200;
@@ -154,12 +160,7 @@ export class IngestionServiceGateway implements IIngestionServiceGateway {
         return { data, totalCount };
     }
 
-
-    private async requestJson<T>(
-        path: string,
-        init: RequestInit,
-        operation: string
-    ): Promise<T> {
+    private async requestJson<T>(path: string, init: RequestInit, operation: string): Promise<T> {
         const url = new URL(path, this.ingestionServiceBaseUrl);
         const response = await fetch(url.toString(), init);
         const body = await response.text();
@@ -193,7 +194,6 @@ export class IngestionServiceGateway implements IIngestionServiceGateway {
         }
         return data;
     }
-
 
     private mapJobPost(jobPost: JobPostDto): IJobPost {
         if (!jobPost || typeof jobPost !== "object") {

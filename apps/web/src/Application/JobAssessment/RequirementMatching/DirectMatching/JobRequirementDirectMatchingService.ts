@@ -17,10 +17,7 @@ export class JobRequirementDirectMatchingService implements IJobRequirementDirec
         private readonly logger: ILogger
     ) {}
 
-    public async assess(
-        requirement: IJobRequirement,
-        profile: ICandidateProfile
-    ): Promise<IJobRequirementDirectMatch> {
+    public async assess(requirement: IJobRequirement, profile: ICandidateProfile): Promise<IJobRequirementDirectMatch> {
         this.logger.info(`[JobRequirementDirectMatchingService.assess] Assessing: ${requirement.formattedName()}`);
 
         const result = await this.llm.generateStructured<JobRequirementDirectMatchResponse>({

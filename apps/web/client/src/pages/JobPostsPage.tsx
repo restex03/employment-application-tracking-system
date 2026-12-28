@@ -71,7 +71,7 @@ function JobPostsPage() {
         applicationStatus: "",
     });
     const postedDate = useMemo(
-        () => filters.postedSince === "" ? "" : postedDateSince(Number(filters.postedSince)),
+        () => (filters.postedSince === "" ? "" : postedDateSince(Number(filters.postedSince))),
         [filters.postedSince]
     );
     const [sortColumn, setSortColumn] = useState<SortableColumn>("postedDate");
@@ -130,8 +130,7 @@ function JobPostsPage() {
     // Only show the polled status when it corresponds to the currently open job post.
     const modalJobStatus = selectedJobPost ? getAssessmentStatus(selectedJobPost.id) : null;
 
-    const allVisibleSelected =
-        jobPosts.length > 0 && jobPosts.every(jp => selectedJobPostIds.has(jp.id));
+    const allVisibleSelected = jobPosts.length > 0 && jobPosts.every(jp => selectedJobPostIds.has(jp.id));
     const someVisibleSelected = jobPosts.some(jp => selectedJobPostIds.has(jp.id));
 
     // Reflect a partial selection of the current page in the header checkbox.
@@ -561,7 +560,9 @@ function JobPostsPage() {
                                             onChange={e => handleToggleJobPostSelection(jobPost.id, e.target.checked)}
                                         />
                                     </td>
-                                    <td className="score-cell">{renderScoreIndicator(jobPost.requirementMatchScore)}</td>
+                                    <td className="score-cell">
+                                        {renderScoreIndicator(jobPost.requirementMatchScore)}
+                                    </td>
                                     <td>
                                         {(() => {
                                             const status = jobPost.applicationStatus;
@@ -589,7 +590,9 @@ function JobPostsPage() {
                                     <td>
                                         {jobPost.locations?.length ? (
                                             <JobPostLocationsList locations={jobPost.locations} />
-                                        ) : "N/A"}
+                                        ) : (
+                                            "N/A"
+                                        )}
                                     </td>
                                     <td>{formatDate(jobPost.postedDate)}</td>
                                     <td>

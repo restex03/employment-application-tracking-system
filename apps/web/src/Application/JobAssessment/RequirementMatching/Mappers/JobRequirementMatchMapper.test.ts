@@ -267,11 +267,7 @@ describe("JobRequirementMatchMapper", () => {
                 evidence: null,
             };
 
-            const differentRequirement = new JobRequirement(
-                ["Cloud Platform"],
-                "single",
-                "Experience with AWS."
-            );
+            const differentRequirement = new JobRequirement(["Cloud Platform"], "single", "Experience with AWS.");
 
             const transferableMatch: IJobRequirementTransferableMatch = {
                 requirement: differentRequirement,

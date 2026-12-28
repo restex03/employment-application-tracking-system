@@ -23,10 +23,7 @@ export class MatchJobRequirements implements IPipelineStep<IJobAssessmentContext
         }
 
         try {
-            context.requirementMatches = await this.matchingSvc.match(
-                context.requirements,
-                context.candidateProfile
-            );
+            context.requirementMatches = await this.matchingSvc.match(context.requirements, context.candidateProfile);
 
             return {
                 status: PipelineStepStatus.Succeeded,

@@ -50,7 +50,7 @@ describe("JobAssessmentService", () => {
             getLatestJob: vi.fn(),
             list: vi.fn(),
             upsert: vi.fn(),
-            upsertMany: vi.fn()
+            upsertMany: vi.fn(),
         };
 
         jobAssessmentRepo = {
@@ -130,7 +130,6 @@ describe("JobAssessmentService", () => {
     });
 
     describe("runAssessment", () => {
-
         it("throws before running the pipeline when the job post is not found", async () => {
             vi.mocked(jobPostRepository.getById).mockResolvedValue(undefined);
 
@@ -142,7 +141,6 @@ describe("JobAssessmentService", () => {
             expect(candidateProfileRepo.getCandidateProfileByIdOrThrow).not.toHaveBeenCalled();
             expect(pipeline.run).not.toHaveBeenCalled();
             expect(jobAssessmentRepo.storeAssessment).not.toHaveBeenCalled();
-
         });
 
         it("marks the assessment incomplete when the job post is rejected during screening", async () => {

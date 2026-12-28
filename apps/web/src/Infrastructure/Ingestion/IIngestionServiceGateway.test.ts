@@ -16,12 +16,15 @@ describe("IngestionServiceGateway", () => {
         vi.clearAllMocks();
     });
 
-    it.each([199, 300])("logs and throws for HTTP status %i", async (status) => {
-        vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
-            status,
-            statusText: "Mock status",
-            text: async () => "failure details",
-        }));
+    it.each([199, 300])("logs and throws for HTTP status %i", async status => {
+        vi.stubGlobal(
+            "fetch",
+            vi.fn().mockResolvedValue({
+                status,
+                statusText: "Mock status",
+                text: async () => "failure details",
+            })
+        );
 
         const gateway = new IngestionServiceGateway("https://ingestion.example.com", logger);
 
@@ -29,13 +32,16 @@ describe("IngestionServiceGateway", () => {
         expect(logger.error).toHaveBeenCalledOnce();
     });
 
-    it.each([200, 299])("accepts HTTP status %i", async (status) => {
+    it.each([200, 299])("accepts HTTP status %i", async status => {
         const tasks = [{ id: "task-1", sourceIds: [], searchText: "", status: "Queued" }];
-        vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
-            status,
-            statusText: "Mock status",
-            text: async () => JSON.stringify(tasks),
-        }));
+        vi.stubGlobal(
+            "fetch",
+            vi.fn().mockResolvedValue({
+                status,
+                statusText: "Mock status",
+                text: async () => JSON.stringify(tasks),
+            })
+        );
 
         const gateway = new IngestionServiceGateway("https://ingestion.example.com", logger);
 
@@ -44,11 +50,14 @@ describe("IngestionServiceGateway", () => {
     });
 
     it("logs and throws when the response body is empty", async () => {
-        vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
-            status: 200,
-            statusText: "OK",
-            text: async () => "",
-        }));
+        vi.stubGlobal(
+            "fetch",
+            vi.fn().mockResolvedValue({
+                status: 200,
+                statusText: "OK",
+                text: async () => "",
+            })
+        );
 
         const gateway = new IngestionServiceGateway("https://ingestion.example.com", logger);
 

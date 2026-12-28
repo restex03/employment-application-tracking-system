@@ -7,7 +7,6 @@ import { createJobPostFilters, createJobPostOrderBy } from "./Drizzle/jobPostQue
 import { jobPosts } from "../Drizzle/schema";
 import { JobPostQueryFilters } from "../../../Application/JobPost/IJobPostService";
 
-
 function createUpsertSet<TTable extends SQLiteTable>(table: TTable): SQLiteUpdateSetSource<TTable> {
     const set = Object.fromEntries(
         Object.entries(getTableColumns(table)).map(([key, column]) => [

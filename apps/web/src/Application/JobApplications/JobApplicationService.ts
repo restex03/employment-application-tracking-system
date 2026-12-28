@@ -88,5 +88,4 @@ export class JobApplicationService implements IJobApplicationService {
         const content = await this.fileSystemRepository.readFile(attachment.id);
         return { fileName: attachment.fileName, content };
     }
-
 }
