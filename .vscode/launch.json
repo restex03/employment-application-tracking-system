@@ -31,22 +31,6 @@
             "cwd": "${workspaceFolder}/apps/ingestion",
             "console": "integratedTerminal",
             "internalConsoleOptions": "openOnSessionStart"
-        },
-        {
-            "type": "coreclr",
-            "request": "launch",
-            "name": "Debug Ingestion API (http)",
-            "program": "dotnet",
-            "args": [
-                "run",
-                "--project",
-                "${workspaceFolder}/apps/ingestion/Eats.Ingestion/Eats.Ingestion.csproj",
-                "--launch-profile",
-                "http"
-            ],
-            "cwd": "${workspaceFolder}/apps/ingestion",
-            "console": "integratedTerminal",
-            "internalConsoleOptions": "openOnSessionStart"
         }
     ]
 }
