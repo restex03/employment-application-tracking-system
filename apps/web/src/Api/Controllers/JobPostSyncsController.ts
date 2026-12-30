@@ -21,9 +21,9 @@ export class JobPostSyncsController {
         this.logger.info(context);
         const sync: IJobPostSyncTaskRequest = { sourceIds: body.sourceIds, searchText: body.searchText };
         try {
-            await this.ingestion.initiateJobPostSyncTask(sync);
+            const syncBatchId = await this.ingestion.initiateJobPostSyncTask(sync);
             this.logger.info(`${context} Sync added to queue successfully`);
-            return undefined;
+            return { syncBatchId };
         } catch (error) {
             if (error instanceof Error && error.message.startsWith("Job source not found:")) {
                 this.logger.warn(`${context} ${error.message}`);

@@ -55,6 +55,14 @@ interface JobPostLocationDto {
     country: string | null;
 }
 
+export interface JobPostSyncEnqueueResponse {
+    syncBatchId: string;
+    queueTasks: {
+        sourceId: string;
+        jobId: string;
+    }[];
+}
+
 export class IngestionServiceGateway implements IIngestionServiceGateway {
     constructor(
         private readonly ingestionServiceBaseUrl: string,
@@ -95,7 +103,7 @@ export class IngestionServiceGateway implements IIngestionServiceGateway {
             ...taskRequest,
             type: "SyncJobPosts",
         };
-        const data = await this.requestJson<{ id: string }>(
+        const data = await this.requestJson<JobPostSyncEnqueueResponse>(
             path,
             {
                 method: "POST",
@@ -106,7 +114,7 @@ export class IngestionServiceGateway implements IIngestionServiceGateway {
             },
             "Failed to initiate ingestion job-post sync"
         );
-        return data.id;
+        return data.syncBatchId;
     }
 
     public async listPublishedJobsFromDate(fromDate: string): Promise<{ data: IJobPost[]; totalCount: number }> {
