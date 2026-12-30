@@ -8,7 +8,7 @@ public interface IJobPostDiscoveryServiceFactory
     IJobPostDiscoveryService Create(JobSource source);
 
 
-    public sealed class Imp(
+    public sealed class JobPostDiscoveryServiceFactory(
     IHttpClientFactory httpClientFactory,
     ILoggerFactory loggerFactory,
     IJobLinkBuilder jobLinkBuilder,

@@ -21,7 +21,7 @@ public static class DependencyInjection
             new IJobDetailScreener.LocationScreener()
         ]));
 
-        services.AddSingleton<IJobPostDiscoveryServiceFactory, IJobPostDiscoveryServiceFactory.Imp>();
+        services.AddSingleton<IJobPostDiscoveryServiceFactory, IJobPostDiscoveryServiceFactory.JobPostDiscoveryServiceFactory>();
 
         return services;
     }
