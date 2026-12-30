@@ -8,7 +8,7 @@ public interface IWorkdayParser
     string? ParseRequisitionId(string? input);
 
 
-    public class Imp : IWorkdayParser
+    public class WorkdayParser : IWorkdayParser
     {
         public string? ParseRequisitionId(string? input)
         {

@@ -2,7 +2,7 @@ using Eats.Ingestion.Infrastructure.JobSources.Workday;
 
 public sealed class WorkdayParser_Test
 {
-    private readonly IWorkdayParser.Imp _sut = new();
+    private readonly IWorkdayParser.WorkdayParser _sut = new();
 
     [Theory]
     [InlineData(null)]
