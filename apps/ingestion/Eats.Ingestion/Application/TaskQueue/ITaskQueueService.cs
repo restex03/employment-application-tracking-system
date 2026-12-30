@@ -17,10 +17,10 @@ public interface ITaskQueueService
     Task<IReadOnlyList<QueueTaskDto>> GetByBatchIdAsync(Guid syncBatchId, CancellationToken cancellationToken = default);
     Task<SyncBatchSummaryDto?> GetBatchSummaryAsync(Guid syncBatchId, CancellationToken cancellationToken = default);
 
-    public sealed class Imp(
+    public sealed class TaskQueueService(
         ITaskQueue taskQueue,
         IJobSourceRepository sourceRepository,
-        ILogger<Imp> logger) 
+        ILogger<TaskQueueService> logger) 
     : ITaskQueueService
     {
 

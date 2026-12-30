@@ -9,7 +9,7 @@ public static class DependencyInjection
     public static IServiceCollection AddApplicationServices(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddFeatureManagement();
-        services.AddScoped<ITaskQueueService, ITaskQueueService.Imp>();
+        services.AddScoped<ITaskQueueService, ITaskQueueService.TaskQueueService>();
         services.AddScoped<IJobSourceService, IJobSourceService.Imp>();
         services.AddScoped<IJobPostSyncService, IJobPostSyncService.Imp>();
         services.AddScoped<IJobPostService, IJobPostService.Imp>();
