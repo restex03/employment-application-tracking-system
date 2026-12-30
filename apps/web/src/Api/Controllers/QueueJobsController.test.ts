@@ -87,4 +87,37 @@ describe("QueueJobsController", () => {
         expect(response.statusCode).toBe(400);
         expect(assessmentQueue.enqueue).not.toHaveBeenCalled();
     });
+
+    it("enqueues a job post sync from the request body", async () => {
+        vi.mocked(ingestion.initiateJobPostSyncTask).mockResolvedValue("sync-batch-1");
+
+        const response = await app.inject({
+            method: "POST",
+            url: "/api/v1/queue-jobs/job-post-syncs",
+            payload: { sourceIds: ["source-1", "source-2"], searchText: "software engineer" },
+        });
+
+        expect(response.statusCode).toBe(202);
+        expect(response.json()).toEqual({ syncBatchId: "sync-batch-1" });
+        expect(ingestion.initiateJobPostSyncTask).toHaveBeenCalledWith({
+            sourceIds: ["source-1", "source-2"],
+            searchText: "software engineer",
+        });
+    });
+
+    it("lists active job post syncs", async () => {
+        const activeSyncs = [
+            { id: "sync-1", sourceIds: ["source-1"], status: "running" },
+            { id: "sync-2", sourceIds: ["source-2"], status: "queued" },
+        ];
+        vi.mocked(ingestion.getActiveSyncTasks).mockResolvedValue(activeSyncs);
+
+        const response = await app.inject({
+            method: "GET",
+            url: "/api/v1/queue-jobs/job-post-syncs",
+        });
+
+        expect(response.statusCode).toBe(200);
+        expect(response.json()).toEqual(activeSyncs);
+    });
 });
