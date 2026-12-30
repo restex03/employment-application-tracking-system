@@ -43,7 +43,7 @@ export function useSyncJobPosts() {
 
             return {
                 success: true,
-                message: result.message || "Job posts synced successfully",
+                message: `Job posts synced successfully. Sync batch ID: ${result.syncBatchId}`,
             };
         } catch (err) {
             const message = err instanceof Error ? err.message : "Failed to sync job posts";
