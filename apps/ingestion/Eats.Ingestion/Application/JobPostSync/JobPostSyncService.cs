@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using Eats.Ingestion.Application.JobPostDiscovery;
 using Eats.Ingestion.Application.JobPostSync;
-using Eats.Ingestion.Application.JobPostSync.Screeners.JobPosts;
 using Eats.Ingestion.Domain.JobPosts;
 using Eats.Ingestion.Infrastructure.Persistence.JobPosts;
 using Eats.Ingestion.Infrastructure.Persistence.JobSources;
