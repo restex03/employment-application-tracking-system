@@ -18,7 +18,7 @@ public static class DependencyInjection
         services.AddDbContext<EatsIngestionDbContext>(options => options.UseNpgsql(connectionString));
         services.AddScoped<IJobPostRepository, JobPostRepository>();
         services.AddScoped<IJobSourceRepository, JobSourceRepository>();
-                services.AddScoped<ITaskQueue, ITaskQueue.Imp>();
+                services.AddScoped<ITaskQueue, ITaskQueue.TaskQueue>();
         services.AddSingleton<IJobLinkBuilder, WorkdayJobLinkBuilder>();
 
         

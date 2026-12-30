@@ -24,7 +24,7 @@ public interface ITaskQueue
     Task<IReadOnlyList<QueueTask>> GetByBatchIdAsync(Guid syncBatchId, CancellationToken cancellationToken = default);
     Task<QueueBatchSummary?> GetBatchSummaryAsync(Guid syncBatchId, CancellationToken cancellationToken = default);
 
-    public sealed class Imp(EatsIngestionDbContext dbContext) : ITaskQueue
+    public sealed class TaskQueue(EatsIngestionDbContext dbContext) : ITaskQueue
 {
     public async Task<Guid> Enqueue(
         Guid syncBatchId,
