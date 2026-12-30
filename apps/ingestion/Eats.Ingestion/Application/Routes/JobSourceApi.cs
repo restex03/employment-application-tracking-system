@@ -5,17 +5,9 @@ public static class JobSourceApi
 {
     public static RouteGroupBuilder MapJobSourceApi(this RouteGroupBuilder group)
     {
-        group.MapGet("/{id}", GetById);
         group.MapGet("/", List);
 
         return group;
-    }
-
-
-    public static async Task<Ok<JobSourceDto>> GetById(IJobSourceService svc, Guid id) 
-    {
-        var result = await svc.GetByIdOrThrow(id);
-        return TypedResults.Ok(result);    
     }
 
 

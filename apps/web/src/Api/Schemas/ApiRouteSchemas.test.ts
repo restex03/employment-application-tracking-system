@@ -10,7 +10,6 @@ import {
     jobAssessmentParamsSchema,
     jobAssessmentReviewBodySchema,
     jobPostSyncBodySchema,
-    jobSourceParamsSchema,
     jobSourceQuerySchema,
 } from "./ApiRouteSchemas";
 
@@ -18,7 +17,6 @@ describe("API route schemas", () => {
     it("validates source query and path parameters", () => {
         expect(jobSourceQuerySchema.safeParse({ companyName: "Example" }).success).toBe(true);
         expect(jobSourceQuerySchema.safeParse({ companyName: ["Example"] }).success).toBe(false);
-        expect(jobSourceParamsSchema.safeParse({ sourceId: "" }).success).toBe(false);
     });
 
     it("validates nested candidate profile data", () => {

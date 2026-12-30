@@ -7,10 +7,6 @@ export const jobSourceQuerySchema = z.object({
     companyName: z.string().optional(),
 });
 
-export const jobSourceParamsSchema = z.object({
-    sourceId: nonEmptyString,
-});
-
 export const candidateProfileParamsSchema = z.object({
     id: nonEmptyString,
 });

@@ -2,7 +2,6 @@ using Eats.Ingestion.Infrastructure.Persistence.JobSources;
 
 public interface IJobSourceService
 {
-    Task<JobSourceDto> GetByIdOrThrow(Guid id, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<JobSourceDto>> GetAll(CancellationToken cancellationToken = default);
     Task<IReadOnlyList<JobSourceDto>> GetByCompanyName(string companyName, CancellationToken cancellationToken = default);
 
@@ -28,18 +27,6 @@ public interface IJobSourceService
                 BaseUrl = source.BaseUrl,
                 BrowserBaseUrl = source.BrowserBaseUrl
             }).ToList();
-        }
-
-        public async Task<JobSourceDto> GetByIdOrThrow(Guid id, CancellationToken cancellationToken = default)
-        {
-            var result = await _jobSourceRepository.GetByIdOrThrowAsync(id, cancellationToken);
-            return new JobSourceDto
-            {
-                Id = result.Id,
-                CompanyName = result.CompanyName,
-                BaseUrl = result.BaseUrl,
-                BrowserBaseUrl = result.BrowserBaseUrl
-            };
         }
 
         public async Task<IReadOnlyList<JobSourceDto>> GetByCompanyName(string companyName, CancellationToken cancellationToken = default)
