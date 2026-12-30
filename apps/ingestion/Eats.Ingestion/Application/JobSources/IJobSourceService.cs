@@ -8,9 +8,9 @@ public interface IJobSourceService
     // TODO: Add upsert operations
 
 
-    public class Imp : IJobSourceService
+    public class JobSourceService : IJobSourceService
     {
-        public Imp(IJobSourceRepository jobSourceRepository)
+        public JobSourceService(IJobSourceRepository jobSourceRepository)
         {
             _jobSourceRepository = jobSourceRepository;
         }

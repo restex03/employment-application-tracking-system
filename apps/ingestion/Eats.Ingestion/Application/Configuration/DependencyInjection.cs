@@ -10,7 +10,7 @@ public static class DependencyInjection
     {
         services.AddFeatureManagement();
         services.AddScoped<ITaskQueueService, ITaskQueueService.TaskQueueService>();
-        services.AddScoped<IJobSourceService, IJobSourceService.Imp>();
+        services.AddScoped<IJobSourceService, IJobSourceService.JobSourceService>();
         services.AddScoped<IJobPostSyncService, IJobPostSyncService.JobPostSyncService>();
         services.AddScoped<IJobPostService, IJobPostService.JobPostService>();
         services.AddScoped<IJobScreenService, JobScreenService>(sp => new JobScreenService([
