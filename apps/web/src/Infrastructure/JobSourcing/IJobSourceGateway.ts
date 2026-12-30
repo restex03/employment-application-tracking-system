@@ -3,7 +3,7 @@ import { ILogger } from "../Logging/ILogger";
 
 export interface IJobSourceGateway {
     getAll(): Promise<IJobSource[]>;
-    getAllByCompanyName(companyName: string): Promise<IJobSource | undefined>;
+    getAllByCompanyName(companyName: string): Promise<IJobSource[]>;
 }
 
 export class JobSourceGateway implements IJobSourceGateway {
@@ -30,7 +30,7 @@ export class JobSourceGateway implements IJobSourceGateway {
         return await response.json();
     }
 
-    public async getAllByCompanyName(companyName: string): Promise<IJobSource | undefined> {
+    public async getAllByCompanyName(companyName: string): Promise<IJobSource[]> {
         const url = new URL(`/api/ingestion/jobSources?companyName=${encodeURIComponent(companyName)}`, this.baseUrl);
         const response = await fetch(url.toString(), {
             method: "GET",
