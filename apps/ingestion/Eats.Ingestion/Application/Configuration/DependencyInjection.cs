@@ -12,7 +12,7 @@ public static class DependencyInjection
         services.AddScoped<ITaskQueueService, ITaskQueueService.TaskQueueService>();
         services.AddScoped<IJobSourceService, IJobSourceService.Imp>();
         services.AddScoped<IJobPostSyncService, IJobPostSyncService.Imp>();
-        services.AddScoped<IJobPostService, IJobPostService.Imp>();
+        services.AddScoped<IJobPostService, IJobPostService.JobPostService>();
         services.AddScoped<IJobScreenService, JobScreenService>(sp => new JobScreenService([
             new IJobPostScreener.LocationScreener(),
             new IJobPostScreener.UriPathScreener(),

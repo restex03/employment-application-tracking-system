@@ -10,7 +10,7 @@ public interface IJobPostService
     Task Update(JobPost jobPost, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<JobPostDto>> GetFromDateAsync(JobPostSyncQuery query, CancellationToken ct);
 
-    public class Imp(
+    public class JobPostService(
         IJobPostRepository jobPostRepository,
         IJobSourceRepository jobSourceRepository)
     : IJobPostService
