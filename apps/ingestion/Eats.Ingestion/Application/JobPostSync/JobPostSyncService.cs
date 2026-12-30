@@ -10,12 +10,12 @@ public interface IJobPostSyncService
 {
        Task SyncJobPostsOrThrowAsync(Guid sourceId, string? searchText = null, CancellationToken cancellationToken = default);
 
-     public class Imp(
+     public class JobPostSyncService(
             IJobSourceRepository jobSourceRepository,
             IJobPostRepository jobPostRepository,
             IJobPostDiscoveryServiceFactory discoveryServiceFactory,
             IJobScreenService screenService,
-            ILogger<Imp> logger) 
+            ILogger<JobPostSyncService> logger) 
         : IJobPostSyncService
      {
 
