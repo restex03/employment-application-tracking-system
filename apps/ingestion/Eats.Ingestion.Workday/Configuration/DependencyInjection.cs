@@ -122,11 +122,3 @@ public static class DependencyInjection
     }
 
 }
-
-
-
-internal sealed class WorkdaySourceConfiguration
-{
-    public string? CompanyName { get; init; }
-    public string? BaseUrl { get; init; }
-}

@@ -72,3 +72,9 @@ public static class InitializeDatabase
         
     }
 }
+
+internal sealed class WorkdaySourceConfiguration
+{
+    public string? CompanyName { get; init; }
+    public string? BaseUrl { get; init; }
+}
