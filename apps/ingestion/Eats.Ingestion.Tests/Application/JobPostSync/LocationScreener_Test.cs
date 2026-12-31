@@ -1,13 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text.RegularExpressions;
-using AngleSharp.Svg.Dom;
-using Eats.Ingestion.Application.JobPostSync;
-using Eats.Ingestion.Application.JobPostSync.Screeners.JobPosts;
-using Microsoft.VisualStudio.TestPlatform.ObjectModel.Client;
-using Xunit;
+using Eats.Ingestion.Workday.Application.JobPostSync.Screeners.JobPosts;
 
 namespace Eats.Ingestion.Tests.Application.JobPostSync;
 

@@ -1,4 +1,4 @@
-using Eats.Ingestion.Infrastructure.JobSources.Workday;
+using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Mappers;
 
 public sealed class WorkdayParser_Test
 {

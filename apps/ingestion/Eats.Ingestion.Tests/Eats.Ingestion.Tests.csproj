@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -16,10 +16,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Using Include="Xunit" />
+    <ProjectReference Include="..\Eats.Ingestion.Host\Eats.Ingestion.Host.csproj" />
+    <ProjectReference Include="..\Eats.Ingestion.Workday\Eats.Ingestion.Workday.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-</ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
 
 </Project>

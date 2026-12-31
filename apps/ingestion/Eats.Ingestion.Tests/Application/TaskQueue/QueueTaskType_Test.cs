@@ -1,6 +1,6 @@
 using System.Text.Json;
-using Eats.Ingestion.Application.TaskQueue.Models;
-using static Eats.Ingestion.Application.Routes.TaskQueueApi;
+using Eats.Ingestion.Workday.Application.TaskQueue.Models;
+using static Eats.Ingestion.Host.Endpoints.TaskQueueApi;
 
 namespace Eats.Ingestion.Tests.Application.TaskQueue;
 

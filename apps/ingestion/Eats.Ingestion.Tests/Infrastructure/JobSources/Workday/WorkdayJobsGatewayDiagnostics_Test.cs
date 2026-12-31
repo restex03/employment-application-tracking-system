@@ -1,6 +1,6 @@
 using System.Net;
 using System.Net.Http.Headers;
-using Eats.Ingestion.Infrastructure.JobSources.Workday;
+using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Eats.Ingestion.Tests.Infrastructure.JobSources.Workday;

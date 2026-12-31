@@ -1,6 +1,7 @@
-using Eats.Ingestion.Domain.JobSources;
-using Eats.Ingestion.Infrastructure.JobSources.Workday;
-using Eats.Ingestion.Infrastructure.JobSources.Workday.Contracts;
+using Eats.Ingestion.Workday.Domain.JobSources;
+using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday;
+using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Contracts;
+using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Mappers;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 

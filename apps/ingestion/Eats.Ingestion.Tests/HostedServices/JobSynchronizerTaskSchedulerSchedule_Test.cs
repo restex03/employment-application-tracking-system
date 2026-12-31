@@ -1,4 +1,4 @@
-using Eats.Ingestion.HostedServices;
+using Eats.Ingestion.Host.Workers;
 
 namespace Eats.Ingestion.Tests.HostedServices;
 

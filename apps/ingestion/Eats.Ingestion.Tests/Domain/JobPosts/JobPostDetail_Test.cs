@@ -1,6 +1,6 @@
 using System.Text.Json;
-using Eats.Ingestion.Domain.JobPosts;
-using Eats.Ingestion.Infrastructure.Persistence.JobPosts;
+using Eats.Ingestion.Workday.Domain.JobPosts;
+using Eats.Ingestion.Workday.Infrastructure.Persistence.JobPosts;
 using Microsoft.EntityFrameworkCore;
 
 namespace Eats.Ingestion.Tests.Domain.JobPosts;

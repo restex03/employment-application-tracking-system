@@ -1,6 +1,6 @@
 using System.Text.Json;
-using Eats.Ingestion.Infrastructure.JobSources.Workday;
-using Eats.Ingestion.Infrastructure.JobSources.Workday.Contracts;
+using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Contracts;
+using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Mappers;
 
 namespace Eats.Ingestion.Tests.Infrastructure.JobSources.Workday;
 

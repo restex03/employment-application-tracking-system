@@ -1,6 +1,4 @@
-
-using Eats.Ingestion.Application.JobPostSync.Screeners.JobPosts;
-using Xunit;
+using Eats.Ingestion.Workday.Application.JobPostSync.Screeners.JobPosts;
 
 public sealed class DetailPathScreener_Test
 {

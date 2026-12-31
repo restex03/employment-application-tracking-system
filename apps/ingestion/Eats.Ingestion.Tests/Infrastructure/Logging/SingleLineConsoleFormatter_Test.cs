@@ -1,4 +1,4 @@
-using Eats.Ingestion.Infrastructure.Logging;
+using Eats.Ingestion.Workday.Infrastructure.Logging;
 using Serilog.Events;
 using Serilog.Parsing;
 

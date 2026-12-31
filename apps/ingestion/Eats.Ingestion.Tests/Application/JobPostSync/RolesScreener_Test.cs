@@ -1,5 +1,4 @@
-using Eats.Ingestion.Application.JobPostDiscovery;
-using Eats.Ingestion.Application.JobPostSync.Screeners.JobPosts;
+using Eats.Ingestion.Workday.Application.JobPostSync.Screeners.JobPosts;
 
 namespace Eats.Ingestion.Tests.Application.JobPostSync;
 
