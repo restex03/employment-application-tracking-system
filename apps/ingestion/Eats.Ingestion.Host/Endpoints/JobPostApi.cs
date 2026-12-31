@@ -1,4 +1,8 @@
 
+using Eats.Ingestion.Workday.Application.JobPosts;
+using Eats.Ingestion.Workday.Application.JobPosts.Models;
+using Microsoft.AspNetCore.Http.HttpResults;
+
 namespace Eats.Ingestion.Host.Endpoints;
 public static class JobPostApi
 {

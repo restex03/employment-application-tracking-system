@@ -1,19 +1,22 @@
 using System.Text.Json;
+using Eats.Ingestion.Workday.Configuration;
 using Eats.Ingestion.Workday.Domain.JobSources;
 using Eats.Ingestion.Workday.Infrastructure.Persistence.JobPosts;
 using Eats.Ingestion.Workday.Infrastructure.Persistence.JobSources;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace Eats.Ingestion.Workday.Infrastructure.Configuration;
 
 public static class InitializeDatabase
 {
 
-    public static async Task RunDatabaseMigrations(this WebApplication app)
+    public static async Task InitializeWorkdayDatabaseAsync(
+        this IServiceProvider services,
+        CancellationToken ct = default)
     {
-        await using var scope = app.Services.CreateAsyncScope();
+        await using var scope = services.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<WorkdayDbContext>();
-        await dbContext.Database.MigrateAsync(app.Lifetime.ApplicationStopping);
+        await dbContext.Database.MigrateAsync(ct);
     }
     
     public static async Task SeedDefaultWorkdaySourcesIfEmpty(this WebApplication app)

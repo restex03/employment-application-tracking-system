@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Eats.Ingestion.Workday\Eats.Ingestion.Workday.csproj" />
+    <ProjectReference Include="..\Eats.Ingestion.Consolidation\Eats.Ingestion.Consolidation.csproj" />
   </ItemGroup>
 
   <ItemGroup>

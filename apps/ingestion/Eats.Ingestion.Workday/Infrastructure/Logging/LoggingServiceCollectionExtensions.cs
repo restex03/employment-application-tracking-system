@@ -3,7 +3,7 @@ using Serilog;
 using Serilog.Events;
 using Serilog.Sinks.OpenTelemetry;
 
-namespace Eats.Ingestion.Workday.Infrastructure.Configuration;
+namespace Eats.Ingestion.Workday.Configuration;
 
 public static class LoggingServiceCollectionExtensions
 {

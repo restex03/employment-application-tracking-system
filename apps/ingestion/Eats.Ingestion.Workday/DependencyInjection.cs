@@ -1,4 +1,12 @@
 using System.Net;
+using Eats.Ingestion.Workday.Application.JobPostDiscovery;
+using Eats.Ingestion.Workday.Application.JobPosts;
+using Eats.Ingestion.Workday.Application.JobPostSync;
+using Eats.Ingestion.Workday.Application.JobPostSync.Screeners;
+using Eats.Ingestion.Workday.Application.JobPostSync.Screeners.JobDetails;
+using Eats.Ingestion.Workday.Application.JobPostSync.Screeners.JobPosts;
+using Eats.Ingestion.Workday.Application.JobSources;
+using Eats.Ingestion.Workday.Application.TaskQueue;
 using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday;
 using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Mappers;
 using Eats.Ingestion.Workday.Infrastructure.Persistence.JobPosts;
@@ -9,10 +17,10 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Http.Resilience;
 using Polly;
 
-namespace Eats.Ingestion.Workday.Infrastructure.Configuration;
+namespace Eats.Ingestion.Workday.Configuration;
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddWorkdayModule(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
@@ -40,6 +48,21 @@ public static class DependencyInjection
             );
         
         services.AddSingleton<IWorkdayParser, IWorkdayParser.WorkdayParser>();
+        services.AddScoped<ITaskQueueService, ITaskQueueService.TaskQueueService>();
+        services.AddScoped<IJobSourceService, IJobSourceService.JobSourceService>();
+        services.AddScoped<IJobPostSyncService, IJobPostSyncService.JobPostSyncService>();
+        services.AddScoped<IJobPostService, IJobPostService.JobPostService>();
+        services.AddScoped<IJobScreenService, JobScreenService>(sp => new JobScreenService([
+            new IJobPostScreener.LocationScreener(),
+            new IJobPostScreener.UriPathScreener(),
+            new IJobPostScreener.TitleScreener(),    
+        ], [
+            new IJobDetailScreener.LocationScreener()
+        ]));
+
+        services.AddSingleton<IJobPostDiscoveryServiceFactory, IJobPostDiscoveryServiceFactory.JobPostDiscoveryServiceFactory>();
+
+
         services.AddWorkdayHttpClientWithRetries();
         return services;
     }

@@ -1,13 +1,18 @@
+using Eats.Ingestion.Host.Endpoints;
+using Eats.Ingestion.Host.Workers;
+using Eats.Ingestion.Workday.Configuration;
+using Microsoft.FeatureManagement;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddLoggingServices(builder.Configuration, builder.Environment);
+builder.Services.AddFeatureManagement();
 
-// Application Services
-builder.Services.AddApplicationServices(builder.Configuration);
+// Add Workday Ingestion Services
+builder.Services.AddWorkdayModule(builder.Configuration);
 
-// Infrastructure Services
-builder.Services.AddInfrastructureServices(builder.Configuration);
+// Add Ingestion Consolidation Services
+builder.Services.AddConsolidationModule(builder.Configuration);
 
 // Hosted Services
 builder.Services.AddHostedService<JobSynchronizer>();
@@ -19,7 +24,8 @@ var app = builder.Build();
 
 
 // Migrations
-await app.RunDatabaseMigrations();
+await app.Services.InitializeWorkdayDatabaseAsync();
+await app.Services.InitializeConsolidationDatabaseAsync();
 
 // Seed Database
 await app.SeedDefaultWorkdaySourcesIfEmpty();
