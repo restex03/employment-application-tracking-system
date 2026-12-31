@@ -27,8 +27,8 @@ var app = builder.Build();
 await app.Services.InitializeWorkdayDatabaseAsync();
 await app.Services.InitializeConsolidationDatabaseAsync();
 
-// Seed Database
-await app.SeedDefaultWorkdaySourcesIfEmpty();
+// Seed Workday Database
+await app.Services.SeedMissingWorkdaySourcesAsync(app.Configuration, app.Lifetime.ApplicationStopping);
 
 
 // Map Endpoints
