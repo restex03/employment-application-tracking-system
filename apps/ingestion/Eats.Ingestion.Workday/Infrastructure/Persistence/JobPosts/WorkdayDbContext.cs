@@ -14,6 +14,7 @@ public sealed class WorkdayDbContext(DbContextOptions<WorkdayDbContext> options)
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.HasDefaultSchema("workday");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(WorkdayDbContext).Assembly);
     }
 }
