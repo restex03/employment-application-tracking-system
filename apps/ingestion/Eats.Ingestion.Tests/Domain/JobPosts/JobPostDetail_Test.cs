@@ -25,10 +25,10 @@ public sealed class JobPostDetailTests
     [Fact]
     public void TrackingJobPost_PreservesRequiredDetailForeignKeyWithoutInverseNavigation()
     {
-        var options = new DbContextOptionsBuilder<EatsIngestionDbContext>()
+        var options = new DbContextOptionsBuilder<WorkdayDbContext>()
             .UseNpgsql("Host=localhost;Database=unused")
             .Options;
-        using var context = new EatsIngestionDbContext(options);
+        using var context = new WorkdayDbContext(options);
         var jobPost = CreateJobPost();
         jobPost.HydrateDetail(CreateDiscovery());
         var detail = jobPost.Detail!;

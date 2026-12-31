@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Eats.Ingestion.Workday.Infrastructure.Persistence.JobPosts;
 
-public sealed class EatsIngestionDbContext(DbContextOptions<EatsIngestionDbContext> options) : DbContext(options)
+public sealed class WorkdayDbContext(DbContextOptions<WorkdayDbContext> options) : DbContext(options)
 {
     public DbSet<JobPost> JobPosts => Set<JobPost>();
     public DbSet<JobPostDetail> JobPostDetails => Set<JobPostDetail>();
@@ -14,6 +14,6 @@ public sealed class EatsIngestionDbContext(DbContextOptions<EatsIngestionDbConte
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(EatsIngestionDbContext).Assembly);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(WorkdayDbContext).Assembly);
     }
 }

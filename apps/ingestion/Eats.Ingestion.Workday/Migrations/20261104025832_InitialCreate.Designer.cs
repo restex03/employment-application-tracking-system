@@ -11,7 +11,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace Eats.Ingestion.Workday.Migrations
 {
-    [DbContext(typeof(EatsIngestionDbContext))]
+    [DbContext(typeof(WorkdayDbContext))]
     [Migration("20261104025832_InitialCreate")]
     partial class InitialCreate
     {

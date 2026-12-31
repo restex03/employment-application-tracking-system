@@ -83,8 +83,8 @@ public sealed class JobPostRepositoryTests
         Assert.Empty(context.ChangeTracker.Entries());
     }
 
-    private static EatsIngestionDbContext CreateContext(HydrationSaveInterceptor interceptor) =>
-        new(new DbContextOptionsBuilder<EatsIngestionDbContext>()
+    private static WorkdayDbContext CreateContext(HydrationSaveInterceptor interceptor) =>
+        new(new DbContextOptionsBuilder<WorkdayDbContext>()
             .UseNpgsql("Host=localhost;Database=unused")
             .AddInterceptors(interceptor)
             .Options);

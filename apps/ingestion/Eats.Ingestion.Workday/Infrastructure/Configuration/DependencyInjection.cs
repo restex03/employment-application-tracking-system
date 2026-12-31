@@ -16,7 +16,7 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
-        services.AddDbContext<EatsIngestionDbContext>(options => options.UseNpgsql(connectionString));
+        services.AddDbContext<WorkdayDbContext>(options => options.UseNpgsql(connectionString));
         services.AddScoped<IJobPostRepository, JobPostRepository>();
         services.AddScoped<IJobSourceRepository, JobSourceRepository>();
                 services.AddScoped<ITaskQueue, ITaskQueue.TaskQueue>();
@@ -24,7 +24,7 @@ public static class DependencyInjection
 
         
         services.AddHealthChecks()
-            .AddDbContextCheck<EatsIngestionDbContext>(
+            .AddDbContextCheck<WorkdayDbContext>(
                 name: "postgresql",
                 failureStatus: HealthStatus.Unhealthy,
                 tags: ["ready"]

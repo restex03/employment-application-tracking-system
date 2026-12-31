@@ -12,7 +12,7 @@ public static class InitializeDatabase
     public static async Task RunDatabaseMigrations(this WebApplication app)
     {
         await using var scope = app.Services.CreateAsyncScope();
-        var dbContext = scope.ServiceProvider.GetRequiredService<EatsIngestionDbContext>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<WorkdayDbContext>();
         await dbContext.Database.MigrateAsync(app.Lifetime.ApplicationStopping);
     }
     

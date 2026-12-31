@@ -7,7 +7,7 @@ using System.Text.Json;
 
 namespace Eats.Ingestion.Workday.Infrastructure.Persistence.JobPosts;
 
-public sealed class JobPostRepository(EatsIngestionDbContext dbContext) : IJobPostRepository
+public sealed class JobPostRepository(WorkdayDbContext dbContext) : IJobPostRepository
 {
     public async Task PersistHydrationAsync(JobPost jobPost, CancellationToken cancellationToken = default)
     {

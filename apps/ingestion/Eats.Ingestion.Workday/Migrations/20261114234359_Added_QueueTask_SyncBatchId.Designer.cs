@@ -11,7 +11,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace Eats.Ingestion.Workday.Migrations
 {
-    [DbContext(typeof(EatsIngestionDbContext))]
+    [DbContext(typeof(WorkdayDbContext))]
     [Migration("20261114234359_Added_QueueTask_SyncBatchId")]
     partial class Added_QueueTask_SyncBatchId
     {

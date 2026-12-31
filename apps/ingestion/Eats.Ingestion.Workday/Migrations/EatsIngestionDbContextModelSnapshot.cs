@@ -10,8 +10,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace Eats.Ingestion.Workday.Migrations
 {
-    [DbContext(typeof(EatsIngestionDbContext))]
-    partial class EatsIngestionDbContextModelSnapshot : ModelSnapshot
+    [DbContext(typeof(WorkdayDbContext))]
+    partial class WorkdayDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {

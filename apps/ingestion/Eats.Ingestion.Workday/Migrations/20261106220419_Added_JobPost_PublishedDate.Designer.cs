@@ -11,7 +11,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace Eats.Ingestion.Workday.Migrations
 {
-    [DbContext(typeof(EatsIngestionDbContext))]
+    [DbContext(typeof(WorkdayDbContext))]
     [Migration("20261106220419_Added_JobPost_PublishedDate")]
     partial class Added_JobPost_PublishedDate
     {
