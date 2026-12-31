@@ -1,6 +1,7 @@
 using Eats.Ingestion.Workday.Domain.JobSources;
 using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday;
 using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Mappers;
+using Microsoft.Extensions.Logging;
 
 namespace Eats.Ingestion.Workday.Application.JobPostDiscovery;
 

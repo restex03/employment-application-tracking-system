@@ -3,6 +3,7 @@ using Eats.Ingestion.Workday.Domain.JobSources;
 using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Mappers;
 using JobPostDiscoveryModel = Eats.Ingestion.Workday.Application.JobPostDiscovery.Models.JobPostDiscovery;
 using IJobPostDiscoveryService = Eats.Ingestion.Workday.Application.JobPostDiscovery.IJobPostDiscoveryService;
+using Microsoft.Extensions.Logging;
 
 namespace Eats.Ingestion.Workday.Infrastructure.JobSources.Workday;
 

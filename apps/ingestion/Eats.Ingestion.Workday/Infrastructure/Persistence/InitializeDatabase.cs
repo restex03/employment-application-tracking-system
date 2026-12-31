@@ -4,6 +4,10 @@ using Eats.Ingestion.Workday.Domain.JobSources;
 using Eats.Ingestion.Workday.Infrastructure.Persistence.JobPosts;
 using Eats.Ingestion.Workday.Infrastructure.Persistence.JobSources;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 
 namespace Eats.Ingestion.Workday.Configuration;
 

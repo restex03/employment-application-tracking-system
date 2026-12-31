@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Contracts;
+using Microsoft.Extensions.Logging;
 
 namespace Eats.Ingestion.Workday.Infrastructure.JobSources.Workday;
 

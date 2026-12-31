@@ -1,5 +1,3 @@
-using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday;
-
 namespace Eats.Ingestion.Workday.Domain.JobPosts;
 
 public sealed class JobPost

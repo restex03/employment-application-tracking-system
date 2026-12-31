@@ -13,8 +13,11 @@ using Eats.Ingestion.Workday.Infrastructure.Persistence.JobPosts;
 using Eats.Ingestion.Workday.Infrastructure.Persistence.JobPostSyncQueue;
 using Eats.Ingestion.Workday.Infrastructure.Persistence.JobSources;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Http.Resilience;
+using Microsoft.Extensions.Logging;
 using Polly;
 
 namespace Eats.Ingestion.Workday.Configuration;

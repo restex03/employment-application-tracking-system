@@ -2,6 +2,7 @@ using System.Text.Json;
 using Eats.Ingestion.Workday.Application.JobPostDiscovery.Models;
 using Eats.Ingestion.Workday.Domain.JobSources;
 using Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Contracts;
+using Microsoft.Extensions.Logging;
 
 namespace Eats.Ingestion.Workday.Infrastructure.JobSources.Workday.Mappers;
 

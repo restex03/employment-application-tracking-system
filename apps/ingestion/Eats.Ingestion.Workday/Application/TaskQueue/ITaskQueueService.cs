@@ -2,6 +2,7 @@ using Eats.Ingestion.Workday.Application.JobPostSync.Models;
 using Eats.Ingestion.Workday.Domain.QueueTasks;
 using Eats.Ingestion.Workday.Infrastructure.Persistence.JobPostSyncQueue;
 using Eats.Ingestion.Workday.Infrastructure.Persistence.JobSources;
+using Microsoft.Extensions.Logging;
 
 namespace Eats.Ingestion.Workday.Application.TaskQueue;
 

@@ -1,20 +1,21 @@
+using Eats.Ingestion.Consolidation.Domain;
 using Microsoft.EntityFrameworkCore;
 
 internal sealed class ConsolidationDbContext(
     DbContextOptions<ConsolidationDbContext> options)
     : DbContext(options)
 {
-    internal DbSet<JobPostReadModel> JobPosts =>
-        Set<JobPostReadModel>();
+    internal DbSet<PublishedJobPost> JobPosts =>
+        Set<PublishedJobPost>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema("consolidation");
 
-        modelBuilder.Entity<JobPostReadModel>(entity =>
+        modelBuilder.Entity<PublishedJobPost>(entity =>
         {
             entity.HasNoKey();
-            entity.ToView("JobPosts", "consolidation");
+            entity.ToView("PublishedJobPosts", "consolidation");
         });
     }
 }
