@@ -17,50 +17,11 @@ namespace Eats.Ingestion.Workday.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("workday")
                 .HasAnnotation("ProductVersion", "10.0.13")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
-
-            modelBuilder.Entity("Eats.Ingestion.Workday.Domain.QueueTasks.QueueTask", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<DateTime?>("CompletedAt")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("timestamp with time zone")
-                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
-
-                    b.Property<string>("Error")
-                        .HasColumnType("text");
-
-                    b.Property<string>("SearchText")
-                        .HasColumnType("text");
-
-                    b.Property<Guid>("SourceId")
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("integer");
-
-                    b.Property<Guid>("SyncBatchId")
-                        .HasColumnType("uuid");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("SyncBatchId")
-                        .HasDatabaseName("IX_QueueTasks_SyncBatchId");
-
-                    b.HasIndex("Status", "CreatedAt")
-                        .HasDatabaseName("IX_QueueTasks_Status_CreatedAt");
-
-                    b.ToTable("QueueTasks", (string)null);
-                });
 
             modelBuilder.Entity("Eats.Ingestion.Workday.Domain.JobPosts.JobPost", b =>
                 {
@@ -112,7 +73,7 @@ namespace Eats.Ingestion.Workday.Migrations
                         .IsUnique()
                         .HasDatabaseName("UX_JobPosts_SourceId_DetailPath");
 
-                    b.ToTable("JobPosts", (string)null);
+                    b.ToTable("JobPosts", "workday");
                 });
 
             modelBuilder.Entity("Eats.Ingestion.Workday.Domain.JobPosts.JobPostDetail", b =>
@@ -154,7 +115,7 @@ namespace Eats.Ingestion.Workday.Migrations
                         .IsUnique()
                         .HasDatabaseName("IX_JobPostDetails_JobPostId");
 
-                    b.ToTable("JobPostDetails", (string)null);
+                    b.ToTable("JobPostDetails", "workday");
                 });
 
             modelBuilder.Entity("Eats.Ingestion.Workday.Domain.JobSources.JobSource", b =>
@@ -188,7 +149,47 @@ namespace Eats.Ingestion.Workday.Migrations
                     b.HasIndex("CompanyName")
                         .IsUnique();
 
-                    b.ToTable("JobSources", (string)null);
+                    b.ToTable("JobSources", "workday");
+                });
+
+            modelBuilder.Entity("Eats.Ingestion.Workday.Domain.QueueTasks.QueueTask", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<string>("Error")
+                        .HasColumnType("text");
+
+                    b.Property<string>("SearchText")
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("SourceId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("SyncBatchId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SyncBatchId")
+                        .HasDatabaseName("IX_QueueTasks_SyncBatchId");
+
+                    b.HasIndex("Status", "CreatedAt")
+                        .HasDatabaseName("IX_QueueTasks_Status_CreatedAt");
+
+                    b.ToTable("QueueTasks", "workday");
                 });
 
             modelBuilder.Entity("Eats.Ingestion.Workday.Domain.JobPosts.JobPost", b =>

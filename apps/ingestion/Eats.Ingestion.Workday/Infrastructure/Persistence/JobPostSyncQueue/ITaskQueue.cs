@@ -58,7 +58,7 @@ public interface ITaskQueue
         command.Transaction = transaction.GetDbTransaction();
         command.CommandText = """
             SELECT "Id"
-            FROM "QueueTasks"
+            FROM workday."QueueTasks"
             WHERE "Status" = @queuedStatus
             ORDER BY "CreatedAt"
             FOR UPDATE SKIP LOCKED

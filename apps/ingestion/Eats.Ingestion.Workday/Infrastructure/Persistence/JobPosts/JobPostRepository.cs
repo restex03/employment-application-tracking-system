@@ -91,7 +91,7 @@ public sealed class JobPostRepository(WorkdayDbContext dbContext) : IJobPostRepo
         }
 
         var sql = $"""
-            INSERT INTO "JobPosts" (
+            INSERT INTO workday."JobPosts" (
                 "{nameof(JobPost.Id)}",
                 "{nameof(JobPost.SourceId)}",
                 "{nameof(JobPost.RequisitionId)}",
@@ -163,7 +163,7 @@ public sealed class JobPostRepository(WorkdayDbContext dbContext) : IJobPostRepo
         }
 
         var updatePostsSql = $"""
-            UPDATE "JobPosts" AS post
+            UPDATE workday."JobPosts" AS post
             SET
                 "{nameof(JobPost.RequisitionId)}" = COALESCE(data."{nameof(JobPost.RequisitionId)}", post."{nameof(JobPost.RequisitionId)}"),
                 "{nameof(JobPost.Title)}" = data."{nameof(JobPost.Title)}",
@@ -179,7 +179,7 @@ public sealed class JobPostRepository(WorkdayDbContext dbContext) : IJobPostRepo
         await dbContext.Database.ExecuteSqlRawAsync(updatePostsSql, canonicalParameters, cancellationToken);
 
         var upsertDetailsSql = $"""
-            INSERT INTO "JobPostDetails" (
+            INSERT INTO workday."JobPostDetails" (
                 "{nameof(JobPostDetail.Id)}",
                 "{nameof(JobPostDetail.JobPostId)}",
                 "{nameof(JobPostDetail.Description)}",

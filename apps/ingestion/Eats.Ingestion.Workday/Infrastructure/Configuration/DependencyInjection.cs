@@ -16,7 +16,16 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
-        services.AddDbContext<WorkdayDbContext>(options => options.UseNpgsql(connectionString));
+        
+        // UPDATE: migrating schema from public to workday for all workday ingestion. Will be adding additional schemas
+        // moving forward to align with new module layout in Ingestion service. 
+        // https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/history-table#schema-and-table-name
+        services.AddDbContext<WorkdayDbContext>(options => options.UseNpgsql(connectionString, x => 
+        x.MigrationsHistoryTable("__EFMigrationsHistory", "workday")));
+        // Uncomment and run the following line in case a db needs to be migrated before using new schema(s)
+        // services.AddDbContext<WorkdayDbContext>(options => options.UseNpgsql(connectionString));
+        
+        
         services.AddScoped<IJobPostRepository, JobPostRepository>();
         services.AddScoped<IJobSourceRepository, JobSourceRepository>();
                 services.AddScoped<ITaskQueue, ITaskQueue.TaskQueue>();
