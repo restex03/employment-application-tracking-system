@@ -2,10 +2,15 @@ import { Body, Controller, Get, HttpCode, HttpStatus, Inject, NotFoundException,
 import { z } from "zod";
 import { NotFoundError } from "../../Application/Common/Errors/NotFoundError";
 import { IJobAssessmentQueueService } from "../../Application/JobAssessment/PipelineQueue/IJobAssessmentQueueService";
+import { IJobPostSyncTaskRequest } from "../../Application/JobPostSync/Queue/IJobPostSyncJob";
 import { IIngestionServiceGateway } from "../../Infrastructure/Ingestion/IIngestionServiceGateway";
 import { ILogger } from "../../Infrastructure/Logging/ILogger";
 import { TOKENS } from "../../DependencyInjection/tokens";
-import { assessmentJobParamsSchema, jobAssessmentEnqueueBodySchema } from "../Schemas/ApiRouteSchemas";
+import {
+    assessmentJobParamsSchema,
+    jobAssessmentEnqueueBodySchema,
+    jobPostSyncBodySchema,
+} from "../Schemas/ApiRouteSchemas";
 import { throwInternalError } from "./controller-errors";
 
 @Controller("queue-jobs")
@@ -60,8 +65,28 @@ export class QueueJobsController {
         }
     }
 
+    @Post("job-post-syncs")
+    @HttpCode(HttpStatus.ACCEPTED)
+    async enqueueSync(@Body({ schema: jobPostSyncBodySchema }) body: z.infer<typeof jobPostSyncBodySchema>) {
+        const context = "[POST] /api/v1/queue-jobs/job-post-syncs";
+        this.logger.info(context);
+        const sync: IJobPostSyncTaskRequest = { sourceIds: body.sourceIds, searchText: body.searchText };
+        try {
+            const syncBatchId = await this.ingestion.initiateJobPostSyncTask(sync);
+            this.logger.info(`${context} Sync added to queue successfully`);
+            return { syncBatchId };
+        } catch (error) {
+            if (error instanceof Error && error.message.startsWith("Job source not found:")) {
+                this.logger.warn(`${context} ${error.message}`);
+                throw new NotFoundException({ message: error.message });
+            }
+
+            return throwInternalError(this.logger, context, "Failed to sync job posts", error);
+        }
+    }
+
     @Get("job-post-syncs")
-    async getActiveSyncs() {
+    async listActiveSyncs() {
         const context = "[GET] /api/v1/queue-jobs/job-post-syncs";
         this.logger.info(context);
         try {

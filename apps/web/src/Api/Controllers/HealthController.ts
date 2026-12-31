@@ -3,17 +3,16 @@ import { SqliteDatabaseProvider } from "../../Infrastructure/Persistence/SqliteD
 
 enum HealthStatus {
     HEALTHY = "Health",
-    UNHEALTHY = "Unhealthy"
+    UNHEALTHY = "Unhealthy",
 }
 
 type HealthResponse = {
-    status: HealthStatus,
-    error?: string
-}
+    status: HealthStatus;
+    error?: string;
+};
 @Controller()
 export class HealthController {
-    constructor(
-        @Inject(SqliteDatabaseProvider) private readonly dbProvider: SqliteDatabaseProvider) { }
+    constructor(@Inject(SqliteDatabaseProvider) private readonly dbProvider: SqliteDatabaseProvider) {}
 
     @Get("health/live")
     getHealthLive(): HealthResponse {
@@ -22,15 +21,15 @@ export class HealthController {
     @Get("health/ready")
     getHealthReady(): HealthResponse {
         if (!this.dbProvider.client.open) {
-            return { status: HealthStatus.UNHEALTHY, error: "Database connection is closed"}
+            return { status: HealthStatus.UNHEALTHY, error: "Database connection is closed" };
         }
 
         try {
             this.dbProvider.client.prepare("SELECT 1").get();
-            return { status: HealthStatus.HEALTHY }
+            return { status: HealthStatus.HEALTHY };
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
-            return { status: HealthStatus.UNHEALTHY, error: errorMessage }
+            return { status: HealthStatus.UNHEALTHY, error: errorMessage };
         }
     }
 }

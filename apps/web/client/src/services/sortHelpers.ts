@@ -13,7 +13,11 @@ export function cycleSortDirection(current: SortDirection): SortDirection {
 }
 
 /** Returns the indicator glyph for the active sort column, or null. */
-export function getSortIndicator(activeColumn: string, sortColumn: string | null, sortDirection: SortDirection): string | null {
+export function getSortIndicator(
+    activeColumn: string,
+    sortColumn: string | null,
+    sortDirection: SortDirection
+): string | null {
     if (sortColumn !== activeColumn || sortDirection === null) return null;
     return sortDirection === "asc" ? " \u2191" : " \u2193";
 }
@@ -38,7 +42,11 @@ export function compareStrings(a: string, b: string, direction: SortDirection): 
 }
 
 /** Compares ISO timestamps, keeping unknown dates last in either direction. */
-export function compareDates(a: string | null | undefined, b: string | null | undefined, direction: SortDirection): number {
+export function compareDates(
+    a: string | null | undefined,
+    b: string | null | undefined,
+    direction: SortDirection
+): number {
     if (direction === null) return 0;
     const aTime = a ? Date.parse(a) : NaN;
     const bTime = b ? Date.parse(b) : NaN;

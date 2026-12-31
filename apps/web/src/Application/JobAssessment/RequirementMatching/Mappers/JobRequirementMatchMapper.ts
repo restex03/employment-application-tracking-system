@@ -21,7 +21,9 @@ export class JobRequirementMatchMapper implements IJobRequirementMatchMapper {
         }
 
         if (directMatch.evidence !== null) {
-            throw new Error(`Non-direct match contains unexpected evidence: ${directMatch.requirement.formattedName()}`);
+            throw new Error(
+                `Non-direct match contains unexpected evidence: ${directMatch.requirement.formattedName()}`
+            );
         }
 
         if (!transferableMatch) {
@@ -47,7 +49,9 @@ export class JobRequirementMatchMapper implements IJobRequirementMatchMapper {
         }
 
         if (transferableMatch.evidence !== null) {
-            throw new Error(`Non-transferable match contains unexpected evidence: ${directMatch.requirement.formattedName()}`);
+            throw new Error(
+                `Non-transferable match contains unexpected evidence: ${directMatch.requirement.formattedName()}`
+            );
         }
 
         return {

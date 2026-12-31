@@ -7,5 +7,9 @@ export interface IJobAssessmentService {
     runAssessment(candidateProfileId: string, jobPostId: string): Promise<IJobAssessmentResult>;
     getAssessmentByIdOrThrow(id: string): Promise<IJobAssessmentResponse>;
     getLatestAssessmentOrThrow(jobPostId: string, candidateProfileId: string): Promise<IJobAssessmentResponse>;
-    updateReviewStatus(jobPostId: string, candidateProfileId: string, reviewStatus: JobAssessmentReviewStatus): Promise<void>;
+    updateReviewStatus(
+        jobPostId: string,
+        candidateProfileId: string,
+        reviewStatus: JobAssessmentReviewStatus
+    ): Promise<void>;
 }

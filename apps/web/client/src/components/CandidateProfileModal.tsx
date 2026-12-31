@@ -130,9 +130,7 @@ function CandidateProfileModal({ isOpen, onClose, profile }: CandidateProfileMod
                                     <span className="detail-label">Locations:</span>
                                     <span className="detail-value">
                                         {profile.preferences?.locations?.length
-                                            ? profile.preferences.locations
-                                                  .map(loc => formatLocation(loc))
-                                                  .join("; ")
+                                            ? profile.preferences.locations.map(loc => formatLocation(loc)).join("; ")
                                             : "N/A"}
                                     </span>
                                 </div>

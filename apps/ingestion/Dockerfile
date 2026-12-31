@@ -6,7 +6,7 @@ WORKDIR /src
 COPY . .
 
 RUN dotnet publish \
-    apps/ingestion/src/Eats.Ingestion/Eats.Ingestion.csproj \
+    apps/ingestion/Eats.Ingestion.Host/Eats.Ingestion.Host.csproj \
     -c Release \
     -o /app/publish \
     /p:UseAppHost=false
@@ -33,4 +33,4 @@ EXPOSE 8080
 # Run application as non-root
 USER $APP_UID
 
-ENTRYPOINT ["dotnet", "Eats.Ingestion.dll"]
+ENTRYPOINT ["dotnet", "Eats.Ingestion.Host.dll"]

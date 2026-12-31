@@ -34,7 +34,7 @@ describe("JobPostService postedDate responses", () => {
                 listPublishedJobsFromDate: vi.fn(),
                 getQueueTaskById: vi.fn(),
                 getActiveSyncTasks: vi.fn(),
-                initiateJobPostSyncTask: vi.fn()
+                initiateJobPostSyncTask: vi.fn(),
             };
             const queries: IJobPostQueries = {
                 getJobPostsForClient: vi.fn().mockResolvedValue({ data: [post], totalCount: 42 }),
@@ -85,7 +85,7 @@ describe("JobPostService postedDate responses", () => {
             listPublishedJobsFromDate: vi.fn().mockResolvedValue({ data: jobPosts, totalCount: 1 }),
             getQueueTaskById: vi.fn(),
             getActiveSyncTasks: vi.fn(),
-            initiateJobPostSyncTask: vi.fn()
+            initiateJobPostSyncTask: vi.fn(),
         };
         const logger: ILogger = {
             trace: vi.fn(),

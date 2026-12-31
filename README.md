@@ -13,8 +13,8 @@ Detail discovery returns a flat `JobPostDetailDiscovery` model in the ingestion 
 ## Repository layout
 
 - `apps/web/` — NestJS API, React client, Node tooling, and local application data.
-- `apps/ingestion/src/Eats.Ingestion/` — .NET ingestion application.
-- `apps/ingestion/tests/Eats.Ingestion.Tests/` — .NET ingestion tests.
+- `apps/ingestion/Eats.Ingestion/` — .NET ingestion application.
+- `apps/ingestion/Eats.Ingestion.Tests/` — .NET ingestion tests.
 - `apps/ingestion/Eats.Ingestion.slnx` — ingestion solution for future modular-monolith projects.
 - `apps/ingestion/Dockerfile` — ingestion image definition (build context: repository root).
 - `deployScripts/` — local ingestion image build helper.
@@ -79,7 +79,7 @@ From the repository root:
    Start ingestion in a separate terminal from the EATS root:
 
    ```sh
-   (cd apps/ingestion/src/Eats.Ingestion && dotnet run)
+   (cd apps/ingestion/Eats.Ingestion && dotnet run)
    ```
 
    Compose starts local PostgreSQL on localhost:5432, using the existing `eats-postgres-data` volume. The ingestion service applies its database migrations on startup and loads configured Workday sources if its database has none. If the old `infrastart.sh` container still exists, stop and remove **only that container** before the first Compose startup: `docker rm -f eats-postgres`. Do not remove its data volume.

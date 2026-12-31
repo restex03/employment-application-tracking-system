@@ -48,7 +48,6 @@ export class JobAssessmentService implements IJobAssessmentService {
         await this.jobAssessmentRepo.updateReviewStatus(assessment.id, reviewStatus);
     }
 
-
     private mapPipelineResultToDomain(result: IJobAssessmentResult): IJobAssessment {
         return new JobAssessment({
             id: randomUUID(),
@@ -75,7 +74,6 @@ export class JobAssessmentService implements IJobAssessmentService {
 
         const jobPost = await this.getJobPostOrThrow(jobPostId);
 
-
         const candidateProfile = await this.candidateProfileRepo.getCandidateProfileByIdOrThrow(candidateProfileId);
 
         const context = new JobAssessmentContext(candidateProfile, jobPost);
@@ -94,7 +92,7 @@ export class JobAssessmentService implements IJobAssessmentService {
         }
 
         const assessmentResult = this.createAssessmentResult(context, pipelineResult.status);
-        
+
         const mapped = this.mapPipelineResultToDomain(assessmentResult);
         await this.jobAssessmentRepo.storeAssessment(mapped);
 
@@ -138,9 +136,6 @@ export class JobAssessmentService implements IJobAssessmentService {
         }
         return jobPost;
     }
-    
-
-    
 }
 function mapToResponse(result: IJobAssessment): IJobAssessmentResponse {
     return {
@@ -155,5 +150,3 @@ function mapToResponse(result: IJobAssessment): IJobAssessmentResponse {
         jobMatchScore: result.jobMatchScore,
     };
 }
-
-

@@ -22,11 +22,7 @@ const FORMAT_OPTIONS: Record<DateFormat, Intl.DateTimeFormatOptions> = {
  * Formats an ISO date string for display.
  * Returns `fallback` (default "N/A") when the input is empty or invalid.
  */
-export function formatDate(
-    value: string | undefined | null,
-    format: DateFormat = "date",
-    fallback = "N/A"
-): string {
+export function formatDate(value: string | undefined | null, format: DateFormat = "date", fallback = "N/A"): string {
     if (!value) return fallback;
     try {
         return new Date(value).toLocaleString("en-US", FORMAT_OPTIONS[format]);
@@ -68,21 +64,14 @@ export function formatLocations(locations: unknown[] | null | undefined, fallbac
  * When `maxItems` is set and the array exceeds it, appends "+N more".
  * Returns `fallback` (default "N/A") when the array is empty.
  */
-export function formatList(
-    values: string[] | undefined,
-    maxItems?: number,
-    fallback = "N/A"
-): string {
+export function formatList(values: string[] | undefined, maxItems?: number, fallback = "N/A"): string {
     if (!values || values.length === 0) return fallback;
     if (maxItems === undefined) return values.join(", ");
     const shown = values.slice(0, maxItems).join(", ");
     return values.length > maxItems ? `${shown}, +${values.length - maxItems} more` : shown;
 }
 
-export function formatRequirementName(requirement: {
-    name: string[];
-    type: "single" | "and" | "or";
-}): string {
+export function formatRequirementName(requirement: { name: string[]; type: "single" | "and" | "or" }): string {
     if (requirement.name.length === 1) {
         return requirement.name[0];
     }

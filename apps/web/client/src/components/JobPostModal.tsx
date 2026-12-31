@@ -104,14 +104,11 @@ function JobPostModal({ isOpen, onClose, jobPost, jobStatus, onRunAssessment }: 
 
         setSavingReviewStatus(true);
         try {
-            const response = await fetch(
-                `/api/v1/assessments/${jobPost.id}/${CANDIDATE_PROFILE_ID}/review-status`,
-                {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ reviewStatus }),
-                }
-            );
+            const response = await fetch(`/api/v1/assessments/${jobPost.id}/${CANDIDATE_PROFILE_ID}/review-status`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ reviewStatus }),
+            });
             if (!response.ok) {
                 throw new Error(`Failed to update review status: ${response.status}`);
             }
@@ -182,8 +179,6 @@ function JobPostModal({ isOpen, onClose, jobPost, jobStatus, onRunAssessment }: 
                         (jobPostData.detail ? (
                             <div className="job-post-detail">
                                 <div className="detail-card">
-                                    
-
                                     <div className="detail-grid">
                                         <div className="detail-item">
                                             <span className="detail-label">Remote Type</span>
@@ -479,14 +474,19 @@ function JobPostModal({ isOpen, onClose, jobPost, jobStatus, onRunAssessment }: 
                                                                             </span>
                                                                             <div className="match-content">
                                                                                 <span className="match-list-name">
-                                                                                    {formatRequirementName(match.requirement)}
+                                                                                    {formatRequirementName(
+                                                                                        match.requirement
+                                                                                    )}
                                                                                 </span>
                                                                                 <div className="match-detail-panel">
                                                                                     <p className="match-detail-row">
                                                                                         <span className="match-detail-label">
                                                                                             Sentence Capture:
                                                                                         </span>{" "}
-                                                                                        {match.requirement.sentenceCapture}
+                                                                                        {
+                                                                                            match.requirement
+                                                                                                .sentenceCapture
+                                                                                        }
                                                                                     </p>
                                                                                     {match.evidence && (
                                                                                         <p className="match-detail-row">

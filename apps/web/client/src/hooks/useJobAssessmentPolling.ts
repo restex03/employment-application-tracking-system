@@ -124,7 +124,7 @@ export function useJobAssessmentPolling({
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ jobPostId, candidateProfileId }),
                 });
-                
+
                 if (!response.ok && response.status !== 202) {
                     addToast("error", "Failed to start job assessment.");
                     return;

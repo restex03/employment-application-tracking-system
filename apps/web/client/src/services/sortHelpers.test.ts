@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-    cycleSortDirection,
-    getSortIndicator,
-    compareNumeric,
-    compareStrings,
-    compareDates,
-} from "./sortHelpers";
+import { cycleSortDirection, getSortIndicator, compareNumeric, compareStrings, compareDates } from "./sortHelpers";
 
 describe("cycleSortDirection", () => {
     it("cycles null -> asc -> desc -> null", () => {
